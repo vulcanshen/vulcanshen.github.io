@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" style="--accent-light: #8839ef; --accent-dark: #cba6f7">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catree Support</title>
+  <link rel="canonical" href="https://vulcanshen.github.io/catree/support/">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <header class="app-header">
+    <img src="../icon.png" alt="">
+    <h1>Catree</h1>
+    <details class="langs">
+      <summary>Language</summary>
+      <ul>
+        <li><a href="./" aria-current="page">English</a></li>
+        <li><a href="zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <h2>Support</h2>
+  <p class="lead">A git client that draws your history in paw prints.</p>
+  <p>Catree is an open-source git client for macOS, Windows and Linux. It shows the history of a repository as a graph, and does the everyday work of git from there: staging and committing, branches, merges and rebases, conflicts, and pull requests on GitHub and GitLab.</p>
+  <p class="notice">Catree is in beta. It is used every day on macOS, and is newer on Windows and Linux: reports from those two help the most.</p>
+
+  <h3>Contact</h3>
+  <p>To report a problem, open an issue on <a href="https://github.com/vulcanshen/catree/issues/new">GitHub</a>. To ask a question or suggest something, use <a href="https://github.com/vulcanshen/catree/discussions">Discussions</a>. No GitHub account? Email <a href="mailto:vulcan.shen.2304@gmail.com?subject=%5BCatree%5D%20">vulcan.shen.2304@gmail.com</a>. It helps to say which system you are on, which version of Catree (Preferences, About), and what you did before it went wrong.</p>
+
+  <h3>Getting started</h3>
+  <ol>
+    <li>Download Catree for your system from <a href="../">its page</a> and install it. It brings its own git: there is nothing else to install.</li>
+    <li>Open a repository with <strong>Open a repository…</strong> in the File menu, or clone one with <strong>Clone a repository…</strong>.</li>
+    <li>To work with pull requests, open Preferences (⌘, on a Mac, Ctrl+, elsewhere), go to Accounts, and sign in to GitHub or GitLab. This is optional.</li>
+    <li>To use AI, go to AI in Preferences, choose who to ask, and give your own key. This is optional too, and off until you do.</li>
+  </ol>
+
+  <h3>Is Catree free?</h3>
+  <p>Yes. It is free software under the GNU General Public License, version 3, with no ads and nothing to buy. The source is on <a href="https://github.com/vulcanshen/catree">GitHub</a>.</p>
+
+  <h3>Do I need git installed?</h3>
+  <p>No. Catree ships its own git and runs that one for everything you do in the app. It reads the same <code>~/.gitconfig</code>, so your name, email and other settings apply. The terminal inside Catree is your own shell, and runs the git your shell finds.</p>
+
+  <h3>Windows says it protected my PC</h3>
+  <p>The Windows installer and the portable zip are not signed, so Windows warns the first time you open them. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. On macOS the app is signed and notarized by Apple, and asks only the usual question about an app downloaded from the internet.</p>
+
+  <h3>Can I use it without installing?</h3>
+  <p>On Windows, yes: download the portable zip, unpack it, and open <code>Catree.exe</code> in the folder. Your settings are still kept in your user profile, not in that folder.</p>
+
+  <h3>How do I update?</h3>
+  <p>Catree does not update itself yet. Download the new version from <a href="../">its page</a>, or run <code>brew upgrade --cask catree</code> with Homebrew, or <code>scoop update catree</code> with Scoop. Your settings and sign-ins are kept.</p>
+
+  <h3>I would rather not have paw prints</h3>
+  <p>In Preferences, Appearance, set Commits in the graph to Dots, and Paths between commits to Lines. The same history is then drawn the usual way.</p>
+
+  <h3>Which AI services work?</h3>
+  <p>Any service that speaks the OpenAI-compatible API, and models running on your own computer. So far it has been tried with Gemini and Claude. ChatGPT, Grok, local models and other services are offered but have not been tested: if one does not work, please report it.</p>
+
+  <h3>Privacy</h3>
+  <p>Catree collects nothing, and its developer runs no server. What leaves your computer goes to the services you point Catree at, when you use the feature that needs them. See the <a href="../privacy/">Privacy Policy</a>.</p>
+
+  <h3>Requirements</h3>
+  <p>macOS 13 or later on Apple Silicon (Intel Macs are not supported). Windows on x64 (ARM64 is not supported for now). Linux on x64 or ARM64.</p>
+
+  <nav class="section-links">
+    <a href="../">Catree</a>
+    <a href="./">Support</a>
+    <a href="../privacy/">Privacy Policy</a>
+    <a href="../../">All apps</a>
+  </nav>
+
+  <footer>© 2026 Vulcan Shen</footer>
+</main>
+<script>
+  // Close the language menu on a click outside it, or on Esc.
+  const langs = document.querySelector(".langs");
+  document.addEventListener("click", e => { if (!langs.contains(e.target)) langs.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") langs.open = false; });
+</script>
+</body>
+</html>
