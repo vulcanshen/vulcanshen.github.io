@@ -147,7 +147,6 @@ a {
 .hero {
   padding: 112px 0 0;
   overflow-x: clip;
-  text-align: center;
 }
 
 .eyebrow {
@@ -196,74 +195,71 @@ a {
 }
 
 .lead {
-  margin: 14px auto 0;
+  margin: 14px 0;
   max-width: 40rem;
   color: var(--muted);
   font-size: 1.08rem;
 }
 
-/* The apps on a wall of screens, tipped back. */
-.fan {
-  position: relative;
-  max-width: 1060px;
-  height: clamp(220px, 34vw, 400px);
-  margin: 72px auto 0;
-  transform: perspective(1500px) rotateX(14deg);
-  transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+/* The words on the left, the site's volcano on the right as a wireframe. No apps in the hero,
+   so adding one never changes it. */
+.hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 400px);
+  align-items: center;
+  gap: 48px;
 }
 
-.fan a {
-  position: absolute;
-  display: block;
-  overflow: hidden;
-  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 60px -10px rgba(70, 120, 255, 0.35);
-  transition: transform 0.5s ease;
-}
-
-.fan img {
+/* In the icon's colours: violet at the foot, red under the crater, lava and embers in gold. */
+.volcano {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
-.fan-card {
-  top: 18%;
-  width: 46%;
-  border-radius: 18px;
+.volcano .ribs {
+  fill: none;
+  stroke: url(#v-slope);
+  stroke-opacity: 0.22;
 }
 
-.fan-card.left {
-  left: 3%;
-  transform: rotate(-7deg);
+.volcano .rings ellipse {
+  fill: none;
+  stroke: url(#v-slope);
+  stroke-width: 1.1;
 }
 
-.fan-card.right {
-  right: 3%;
-  transform: rotate(7deg);
+.volcano .lava {
+  filter: blur(6px);
 }
 
-.fan-phone {
-  left: 50%;
-  top: 0;
-  width: 25%;
-  border: 6px solid #111;
-  border-radius: 36px;
-  transform: translateX(-50%);
+.volcano .rim {
+  fill: none;
+  stroke: #f2b753;
+  stroke-width: 1.4;
 }
 
-.fan .left:hover {
-  transform: rotate(-5deg) translateY(-8px);
+.volcano .scan {
+  animation: volcano-scan 5s ease-in-out infinite;
 }
 
-.fan .right:hover {
-  transform: rotate(5deg) translateY(-8px);
+@keyframes volcano-scan {
+  from { transform: translateY(130px); }
+  to { transform: translateY(390px); }
 }
 
-.fan .fan-phone:hover {
-  transform: translateX(-50%) translateY(-8px);
+.volcano .embers circle {
+  animation: ember-rise 6s linear infinite;
+  filter: drop-shadow(0 0 4px #e8710a);
 }
+
+@keyframes ember-rise {
+  0% { transform: translateY(40px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-90px); opacity: 0; }
+}
+
 
 /* Sections: a number, the title, and a hairline running to the edge. */
 .section {
@@ -1272,22 +1268,20 @@ kbd {
     padding-top: 72px;
   }
 
-  .fan-phone {
-    width: 34%;
-    border-width: 4px;
-    border-radius: 24px;
+  .hero .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    text-align: center;
   }
 
-  .fan-card {
-    width: 56%;
+  .hero .lead {
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .fan-card.left {
-    left: -6%;
-  }
-
-  .fan-card.right {
-    right: -6%;
+  .volcano {
+    width: min(300px, 80%);
+    margin: 0 auto;
   }
 
   .section {
@@ -1361,6 +1355,8 @@ kbd {
   .orbit-svg .comet,
   .orbit-svg .stop-dot,
   .orbit-svg .branch,
+  .volcano .scan,
+  .volcano .embers circle,
   .term.live .prompt::after {
     animation: none !important;
   }
@@ -1388,7 +1384,6 @@ kbd {
     transition: none;
   }
 
-  .fan a,
   .spread-visual {
     transition: none;
   }
