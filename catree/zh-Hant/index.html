@@ -54,11 +54,18 @@
     <img class="icon" src="../icon.png" width="112" height="112" alt="">
     <h1>你的 git 歷史，<br><span>用貓腳印畫出來。</span></h1>
     <p class="pitch">Catree 是開源的 git 圖形介面，Mac、Windows、Linux 都能用。它把 commit 歷史畫成一眼就看得懂的線圖，而且自帶 git。</p>
-    <div class="actions">
-      <a class="download" href="https://github.com/vulcanshen/catree/releases">下載 beta 版</a>
-      <a class="quiet" href="https://github.com/vulcanshen/catree">GitHub 上的原始碼</a>
+    <div class="platforms">
+      <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-macos-arm64.dmg">下載 macOS 版</a>
+      <a class="get" data-os="win" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-windows-x64-setup.exe">下載 Windows 版</a>
+      <details class="get-more" data-os="linux">
+        <summary class="get">下載 Linux 版</summary>
+        <ul>
+          <li><span>x64</span><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-x64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-x64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-x64.tar.gz">.tar.gz</a></li>
+          <li><span>ARM64</span><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-arm64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-arm64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-arm64.tar.gz">.tar.gz</a></li>
+        </ul>
+      </details>
     </div>
-    <p class="fineprint">免費 · 開源 · macOS、Windows、Linux</p>
+    <p class="fineprint">免費 · 開源 · beta 階段</p>
     <img class="shot hero-shot" src="../media/zh-Hant/graph-paws.jpg" width="2400" height="1400"
          alt="Catree 開著一個 repo：左邊是分支清單，中間是用貓腳印畫成的 commit 線圖，右邊是選取的 commit。">
   </div>
@@ -186,8 +193,18 @@
       <img src="../icon.png" width="96" height="96" alt="">
       <h2>Catree</h2>
       <p class="intro">目前還在 beta 階段：macOS 上每天都在用，Windows 和 Linux 還比較新。<br><a href="https://github.com/vulcanshen/catree/issues">哪裡壞了請告訴我</a>。</p>
-      <a class="download" href="https://github.com/vulcanshen/catree/releases">下載 beta 版</a>
-      <p class="fineprint">macOS 13 以上，Apple Silicon · Windows，x64 · Linux，x64 和 ARM64</p>
+      <div class="platforms">
+        <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-macos-arm64.dmg">下載 macOS 版</a>
+        <a class="get" data-os="win" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-windows-x64-setup.exe">下載 Windows 版</a>
+        <details class="get-more" data-os="linux">
+          <summary class="get">下載 Linux 版</summary>
+          <ul>
+            <li><span>x64</span><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-x64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-x64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-x64.tar.gz">.tar.gz</a></li>
+            <li><span>ARM64</span><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-arm64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-arm64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-linux-arm64.tar.gz">.tar.gz</a></li>
+          </ul>
+        </details>
+      </div>
+      <p class="fineprint">macOS 13 以上，Apple Silicon · Windows x64，另有<a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-windows-x64-portable.zip">免安裝版</a> · <a href="https://github.com/vulcanshen/catree/releases">所有版本</a></p>
       <div class="cmds">
         <div class="brew-cmd">
           <p>macOS，用 Homebrew</p>

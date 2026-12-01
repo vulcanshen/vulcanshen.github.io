@@ -92,3 +92,14 @@ document.querySelectorAll(".copy").forEach(button => {
     } catch { /* no clipboard: the command is there to select */ }
   });
 });
+
+// Which download is the visitor's: it is the one filled.
+(() => {
+  const ua = navigator.userAgent, hint = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  const os = /Mac/i.test(hint) || /Macintosh/.test(ua) ? "mac" : /Win/i.test(hint) || /Windows/.test(ua) ? "win" : /Linux|X11/i.test(hint + ua) && !/Android/.test(ua) ? "linux" : "";
+  document.querySelectorAll(`[data-os="${os}"]`).forEach(el => el.classList.add("mine"));
+  // The list of the files for Linux closes on a click outside it, or on Esc.
+  const lists = document.querySelectorAll(".get-more");
+  document.addEventListener("click", e => lists.forEach(l => { if (!l.contains(e.target)) l.open = false; }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lists.forEach(l => { l.open = false; }); });
+})();

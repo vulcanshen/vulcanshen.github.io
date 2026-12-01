@@ -115,19 +115,49 @@ h1 {
 h1 span { color: var(--mauve); }
 h1, h2, .pitch, .intro { text-wrap: pretty; }
 .pitch { max-width: 640px; margin: 22px auto 0; font-size: 20px; color: var(--subtext); }
-.actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-.download, .quiet {
+/* The downloads: one for each system, and the visitor's own filled, which
+   promo.js tells. Linux has several files, and opens a list of them. */
+.platforms { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 30px; }
+.get {
   display: inline-block;
-  padding: 13px 26px;
+  padding: 13px 24px;
   border-radius: 12px;
+  border: 1px solid var(--surface);
+  color: var(--text);
   font-weight: 650;
   text-decoration: none;
+  cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
-.download { background: var(--mauve); color: var(--crust); }
-.download:hover { background: var(--pink); color: var(--crust); transform: translateY(-1px); }
-.quiet { color: var(--text); border: 1px solid var(--surface); }
-.quiet:hover { border-color: var(--overlay); color: var(--text); }
+.get:hover { border-color: var(--overlay); color: var(--text); transform: translateY(-1px); }
+.mine.get, .mine > .get { background: var(--mauve); border-color: var(--mauve); color: var(--crust); }
+.mine.get:hover, .mine > .get:hover { background: var(--pink); border-color: var(--pink); color: var(--crust); }
+.get-more { position: relative; }
+.get-more summary { list-style: none; }
+.get-more summary::-webkit-details-marker { display: none; }
+.get-more summary::after { content: " ▾"; font-size: 0.8em; }
+.get-more ul {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100% + 8px);
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--base);
+  border: 1px solid var(--surface);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  z-index: 5;
+  text-align: left;
+  white-space: nowrap;
+}
+.get-more li { display: flex; align-items: center; gap: 4px; }
+.get-more li span { width: 62px; padding-left: 8px; font-size: 14px; color: var(--subtext); }
+.get-more li a { padding: 6px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font: 0.92em ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.get-more li a:hover { background: var(--surface); }
+.fineprint a { color: var(--subtext); }
+.fineprint a:hover { color: var(--text); }
 .fineprint { margin: 16px 0 0; font-size: 14px; color: var(--overlay); }
 
 /* A picture of the app: no box around it, only its own edge and a shadow. */
@@ -299,5 +329,5 @@ footer a:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .frames img, .download, .quiet, .kofi { transition: none; }
+  .frames img, .get, .kofi { transition: none; }
 }
