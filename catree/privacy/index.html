@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" style="--accent-light: #8839ef; --accent-dark: #cba6f7">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catree Privacy Policy</title>
+  <link rel="canonical" href="https://vulcanshen.github.io/catree/privacy/">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <header class="app-header">
+    <img src="../icon.png" alt="">
+    <h1>Catree</h1>
+    <details class="langs">
+      <summary>Language</summary>
+      <ul>
+        <li><a href="./" aria-current="page">English</a></li>
+        <li><a href="zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <h2>Privacy Policy</h2>
+  <p class="meta">Last updated: December 1, 2026</p>
+  <p class="lead">Catree collects nothing. What leaves your computer goes to the services you point it at, when you use the feature that needs them.</p>
+
+  <h3>What Catree collects</h3>
+  <p>Nothing. There is no account to create, no analytics, no crash reporting and no advertising. The developer runs no server, and Catree never sends anything to the developer.</p>
+
+  <h3>Where your data stays</h3>
+  <p>On your computer:</p>
+  <ul>
+    <li><strong>Settings</strong>: in a file in your user profile, with the list of repositories you opened and the size of the window.</li>
+    <li><strong>Sign-ins and API keys</strong>: the tokens of your GitHub and GitLab accounts, and the keys of AI services, are kept in your system's password store (the Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux), not in a file. Catree does not read the sign-ins of other tools on your computer.</li>
+    <li><strong>Author pictures</strong>: once found, they are kept in a folder beside the settings.</li>
+    <li><strong>What Catree did to a repository</strong>, so that it can be undone: in a folder named <code>.catree</code> at the top of that repository, which git ignores.</li>
+  </ul>
+
+  <h3>What leaves your computer, and when</h3>
+  <p>Catree talks to other computers only for the features below. Each can be left unused, and two of them can be turned off.</p>
+  <ul>
+    <li><strong>Git remotes</strong>: fetching, pulling, pushing and cloning talk to the servers your repositories' remotes name, as git itself does. By default Catree also fetches the repositories you have open every five minutes; Fetch in the background, in Preferences under General, changes how often, or turns it off.</li>
+    <li><strong>GitHub and GitLab</strong>: when you sign in, Catree asks the host for the pull or merge requests of your repositories, and sends what you write there (requests, comments, reviews, suggestions) when you choose to send it.</li>
+    <li><strong>Author pictures</strong>: to show the picture of who made a commit, Catree sends that author's email address to the host the repository is on, and a hash of the address to Gravatar when the host has no picture. This is on by default. Author pictures, in Preferences under Accounts, limits it to the host alone, or turns it off.</li>
+    <li><strong>AI</strong>: off until you choose a service and give your own key. When you press a button that uses it, Catree sends that service what the button says it will: the changes you are working on, and depending on the feature, recent commit messages, the contents of a pull request, the two sides of a conflict, or the review rules you wrote. With a model running on your own computer, none of this leaves it.</li>
+  </ul>
+  <p>Links in the app, as those of its About page, open in your browser.</p>
+
+  <h3>Third parties</h3>
+  <p>Only those you use Catree with. Each handles what it receives under its own policy.</p>
+  <ul>
+    <li><strong>The host of your repositories</strong>: GitHub, GitLab, or the server your remotes name.</li>
+    <li><strong>Gravatar</strong>: for author pictures, unless you turn that off.</li>
+    <li><strong>The AI service you choose</strong>, if you turn AI on.</li>
+  </ul>
+
+  <h3>Changes to this policy</h3>
+  <p>If this policy changes, this page will be updated along with the date above.</p>
+
+  <nav class="section-links">
+    <a href="../">Catree</a>
+    <a href="../support/">Support</a>
+    <a href="./">Privacy Policy</a>
+    <a href="../../">All apps</a>
+  </nav>
+
+  <footer>© 2026 Vulcan Shen</footer>
+</main>
+<script>
+  // Close the language menu on a click outside it, or on Esc.
+  const langs = document.querySelector(".langs");
+  document.addEventListener("click", e => { if (!langs.contains(e.target)) langs.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") langs.open = false; });
+</script>
+</body>
+</html>
