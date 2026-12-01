@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catree · A git client that draws your history in paw prints</title>
+  <link rel="canonical" href="https://vulcanshen.github.io/catree/">
+  <meta name="description" content="Catree is an open-source git client for Mac, Windows and Linux. It draws your history as a graph of paw prints, compares any number of commits, and brings its own git.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vulcanshen.github.io/catree/">
+  <meta property="og:site_name" content="Vulcan Shen">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Catree · A git client that draws your history in paw prints">
+  <meta property="og:description" content="An open-source git client for Mac, Windows and Linux. A graph of paw prints, any number of commits compared, and its own git inside.">
+  <meta property="og:image" content="https://vulcanshen.github.io/catree/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Catree: your git history, in paw prints.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://vulcanshen.github.io/catree/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://vulcanshen.github.io/catree/zh-Hant/">
+  <link rel="alternate" hreflang="x-default" href="https://vulcanshen.github.io/catree/">
+  <link rel="stylesheet" href="promo.css">
+</head>
+<body>
+<svg class="trails" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="paw" viewBox="0 0 100 100">
+      <ellipse cx="13" cy="47" rx="11" ry="14" transform="rotate(-22 13 47)"/>
+      <ellipse cx="34" cy="21" rx="12" ry="16" transform="rotate(-8 34 21)"/>
+      <ellipse cx="66" cy="21" rx="12" ry="16" transform="rotate(8 66 21)"/>
+      <ellipse cx="87" cy="47" rx="11" ry="14" transform="rotate(22 87 47)"/>
+      <path d="M50 44 C62 44 68 56 74 64 C80 71 88 74 88 82 C88 90 80 94 72 92 C64 90 58 86 50 86 C42 86 36 90 28 92 C20 94 12 90 12 82 C12 74 20 71 26 64 C32 56 38 44 50 44 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./"><img src="icon.png" alt="">Catree</a>
+      <nav>
+        <a href="https://github.com/vulcanshen/catree">GitHub</a>
+        <a href="support/">Support</a>
+        <details class="langs">
+          <summary>Language</summary>
+          <ul>
+            <li><a href="./" aria-current="page">English</a></li>
+            <li><a href="zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+    <img class="icon" src="icon.png" width="112" height="112" alt="">
+    <h1>Your git history,<br><span>in paw prints.</span></h1>
+    <p class="pitch">Catree is an open-source git client for Mac, Windows and Linux. It draws your history as a graph you read at a glance, and it brings its own git.</p>
+    <div class="actions">
+      <a class="download" href="https://github.com/vulcanshen/catree/releases">Download the beta</a>
+      <a class="quiet" href="https://github.com/vulcanshen/catree">Source on GitHub</a>
+    </div>
+    <p class="fineprint">Free · Open source · macOS, Windows, Linux</p>
+    <img class="shot hero-shot" src="media/graph-paws.jpg" width="2400" height="1400"
+         alt="Catree showing a repository: branches in a sidebar, a graph of commits drawn as paw prints in the middle, and the commit selected on the right.">
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-mauve">graph</span></p>
+      <h2>Paw prints, or dots. Your call.</h2>
+      <p class="intro">Every branch has its colour. Commits are paw prints, and a merge is the big one, where two trails meet. If that is not for you, one switch draws the same history with dots and lines.</p>
+      <div class="swap">
+        <input type="radio" name="look" id="look-paws" checked>
+        <input type="radio" name="look" id="look-dots">
+        <div class="seg" role="presentation">
+          <label for="look-paws">Paw prints</label>
+          <label for="look-dots">Dots</label>
+        </div>
+        <div class="frames">
+          <img class="shot paws" src="media/graph-paws.jpg" width="2400" height="1400" loading="lazy"
+               alt="The graph drawn with paw prints along trails.">
+          <img class="shot dots" src="media/graph-dots.jpg" width="2400" height="1400" loading="lazy"
+               alt="The same graph drawn with dots joined by lines.">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-sapphire">compare</span></p>
+      <h2>Compare two commits. Or five.</h2>
+      <p class="intro">You have compared two commits before. Catree compares as many as you pick, side by side.</p>
+      <ol class="steps">
+        <li>
+          <img class="shot" src="media/pair.jpg" width="1700" height="900" loading="lazy"
+               alt="Two commits selected in the graph; the panel on the right lists the files that differ between them.">
+          <div class="text">
+            <h3>Select two</h3>
+            <p>The panel beside the graph shows what differs between them. The one you selected first is the base.</p>
+          </div>
+        </li>
+        <li>
+          <img class="shot" src="media/several.jpg" width="1700" height="900" loading="lazy"
+               alt="Three commits selected; the panel offers a button to compare them.">
+          <div class="text">
+            <h3>Select more</h3>
+            <p>One button takes them to the Compare screen.</p>
+          </div>
+        </li>
+        <li>
+          <img class="shot" src="media/compare.jpg" width="2040" height="1000" loading="lazy"
+               alt="The Compare screen: three commits in columns, with the files in which each differs from the base.">
+          <div class="text">
+            <h3>See them side by side</h3>
+            <p>Each column lists the files where it differs from the base: added, changed, gone, renamed. Make any commit the base, and everything is compared again from there.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-green">everyday</span></p>
+      <h2>The everyday work, all of it.</h2>
+      <p class="intro">Stage, commit, branch, merge, rebase, and take it back when you did not mean it.</p>
+      <img class="shot" src="media/diff-light.jpg" width="2400" height="1400" loading="lazy"
+           alt="A file of a commit shown side by side, before and after, in a light theme.">
+      <ul class="grid">
+        <li><h3>Stage a line</h3><p>A whole file, a hunk, or a single line of it.</p></li>
+        <li><h3>Undo</h3><p>Catree remembers what it did to your branches, and takes it back.</p></li>
+        <li><h3>Conflicts in three panes</h3><p>One side, the other side, and the result between them.</p></li>
+        <li><h3>Pull requests</h3><p>Open, review, comment on lines, suggest and apply changes, and merge. On GitHub and GitLab, your own server included.</p></li>
+        <li><h3>History and blame</h3><p>Follow a file through its renames, and find who wrote a line, moved code included.</p></li>
+        <li><h3>And the rest</h3><p>Worktrees, submodules, Git LFS, a terminal, a command palette, themes. In English and Traditional Chinese.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-sapphire ai">AI</span></p>
+      <h2>AI suggests. You decide.</h2>
+      <p class="intro">Off until you turn it on, with your own key, or with a model running on your own computer. Every button says what it will send before you press it, and nothing is committed, sent or posted for you.</p>
+      <img class="shot" src="media/ai-split-dark.jpg" width="2400" height="1400" loading="lazy"
+           alt="A dialog in which AI proposes two commits for a day of changes, each with a message that can be edited, and one file left out of both.">
+      <ul class="grid">
+        <li><h3>Split a day of changes</h3><p>It proposes commits, each with a message. Change a message, leave a file out.</p></li>
+        <li><h3>A first read of a pull request</h3><p>Against the review rules you wrote. What it finds becomes draft comments, and you choose which to send.</p></li>
+        <li><h3>Words, when you want them</h3><p>A commit message, the description of a pull request, a name for a branch, a summary of a set of commits.</p></li>
+      </ul>
+      <p class="note">Any service that speaks the OpenAI-compatible API works. So far it has been tried with Gemini and Claude; others are offered but not tested.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap trio">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+        </svg>
+        <h3>Brings its own git.</h3>
+        <p>Nothing else to install. It reads the same <code>~/.gitconfig</code>, so your settings apply.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+        </svg>
+        <h3>Keeps to itself.</h3>
+        <p>It does not read the sign-ins of other tools on your computer. Tokens and keys stay in your system's keychain. Read the <a href="privacy/">Privacy Policy</a>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/>
+        </svg>
+        <h3>Open source.</h3>
+        <p>Free software, under the GPL. <a href="https://github.com/vulcanshen/catree">Read the code</a>, or change it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <img src="icon.png" width="96" height="96" alt="">
+      <h2>Catree</h2>
+      <p class="intro">It is in beta: used every day on macOS, newer on Windows and Linux. <a href="https://github.com/vulcanshen/catree/issues">Tell me what breaks</a>.</p>
+      <a class="download" href="https://github.com/vulcanshen/catree/releases">Download the beta</a>
+      <p class="fineprint">macOS 13 or later, Apple Silicon · Windows, x64 · Linux, x64 and ARM64</p>
+      <div class="cmds">
+        <div class="brew-cmd">
+          <p>macOS, with Homebrew</p>
+          <div class="cmd"><code><span aria-hidden="true">$ </span>brew install --cask vulcanshen/tap/catree</code><button type="button" class="copy" data-copy="brew install --cask vulcanshen/tap/catree" aria-label="Copy"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></div>
+        </div>
+        <div class="brew-cmd">
+          <p>Windows, with Scoop</p>
+          <div class="cmd"><code><span aria-hidden="true">&gt; </span>scoop bucket add vulcanshen https://github.com/vulcanshen/scoop-bucket<br><span aria-hidden="true">&gt; </span>scoop install catree</code><button type="button" class="copy" data-copy="scoop bucket add vulcanshen https://github.com/vulcanshen/scoop-bucket; scoop install catree" aria-label="Copy"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></div>
+        </div>
+      </div>
+      <p class="tip">Catree is free, with no ads. If it saves you time, you can <span>buy me a coffee on Ko-fi</span>.</p>
+      <a class="kofi" href="https://ko-fi.com/vulcanshen"><img src="media/kofi.png" width="198" height="40" alt="Support me on Ko-fi" lang="en"></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="support/">Support</a>
+      <a href="privacy/">Privacy Policy</a>
+      <a href="https://github.com/vulcanshen/catree">GitHub</a>
+      <a href="zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+      <a href="../">All apps</a>
+    </nav>
+    <span>© 2026 Vulcan Shen</span>
+  </div>
+</footer>
+<script>
+  // Close the language menu on a click outside it, or on Esc.
+  const langs = document.querySelector(".langs");
+  document.addEventListener("click", e => { if (!langs.contains(e.target)) langs.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") langs.open = false; });
+</script>
+<script src="promo.js"></script>
+</body>
+</html>
