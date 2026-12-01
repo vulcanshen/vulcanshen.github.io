@@ -113,6 +113,7 @@ h1 {
   font-weight: 750;
 }
 h1 span { color: var(--mauve); }
+h1, h2, .pitch, .intro { text-wrap: pretty; }
 .pitch { max-width: 640px; margin: 22px auto 0; font-size: 20px; color: var(--subtext); }
 .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
 .download, .quiet {
@@ -237,7 +238,8 @@ section > .wrap > .shot { margin-top: 36px; }
 /* The end: the app again, and how to have it. */
 .closing { text-align: center; }
 .closing img { margin: 0 auto 10px; }
-.closing .intro { margin: 14px auto 28px; }
+.closing .intro { margin: 14px auto 28px; text-wrap: balance; }
+.closing .intro a { white-space: nowrap; }
 .cmds { display: grid; gap: 18px; justify-items: center; margin-top: 40px; }
 .brew-cmd p { margin: 0 0 8px; font-size: 14px; color: var(--subtext); }
 .cmd {
