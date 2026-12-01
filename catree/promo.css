@@ -303,7 +303,7 @@ section > .wrap > .shot { margin-top: 36px; }
 .copy.done .clip { display: none; }
 .copy.done .ok { display: block; }
 .tip { margin: 48px 0 14px; color: var(--subtext); font-size: 16px; }
-.tip span { color: var(--text); }
+.tip span { white-space: nowrap; } /* the coffee phrase holds together, in the same colour as the line, like Alphade and Ciscrux */
 .kofi { display: inline-block; transition: transform 0.15s ease; }
 .kofi:hover { transform: translateY(-1px); }
 
