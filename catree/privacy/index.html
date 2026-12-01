@@ -23,7 +23,7 @@
 
   <h2>Privacy Policy</h2>
   <p class="meta">Last updated: December 1, 2026</p>
-  <p class="lead">Catree collects nothing. What leaves your computer goes to the services you point it at, when you use the feature that needs them.</p>
+  <p class="lead">Catree collects nothing. What leaves your computer goes to the services you point it at, when you use the feature that needs them; besides that, Catree asks GitHub once a day whether there is a new version.</p>
 
   <h3>What Catree collects</h3>
   <p>Nothing. There is no account to create, no analytics, no crash reporting and no advertising. The developer runs no server, and Catree never sends anything to the developer.</p>
@@ -31,27 +31,29 @@
   <h3>Where your data stays</h3>
   <p>On your computer:</p>
   <ul>
-    <li><strong>Settings</strong>: in a file in your user profile, with the list of repositories you opened and the size of the window.</li>
+    <li><strong>Settings</strong>: in a file in your user profile, with the list of repositories you opened, the size of the window, and the newest version Catree last found, with when it checked.</li>
     <li><strong>Sign-ins and API keys</strong>: the tokens of your GitHub and GitLab accounts, and the keys of AI services, are kept in your system's password store (the Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux), not in a file. Catree does not read the sign-ins of other tools on your computer.</li>
     <li><strong>Author pictures</strong>: once found, they are kept in a folder beside the settings.</li>
     <li><strong>What Catree did to a repository</strong>, so that it can be undone: in a folder named <code>.catree</code> at the top of that repository, which git ignores.</li>
   </ul>
 
   <h3>What leaves your computer, and when</h3>
-  <p>Catree talks to other computers only for the features below. Each can be left unused, and two of them can be turned off.</p>
+  <p>Catree talks to other computers only for the features below. Each can be left unused, and three of them can be turned off.</p>
   <ul>
     <li><strong>Git remotes</strong>: fetching, pulling, pushing and cloning talk to the servers your repositories' remotes name, as git itself does. By default Catree also fetches the repositories you have open every five minutes; Fetch in the background, in Preferences under General, changes how often, or turns it off.</li>
     <li><strong>GitHub and GitLab</strong>: when you sign in, Catree asks the host for the pull or merge requests of your repositories, and sends what you write there (requests, comments, reviews, suggestions) when you choose to send it.</li>
     <li><strong>Author pictures</strong>: to show the picture of who made a commit, Catree sends that author's email address to the host the repository is on, and a hash of the address to Gravatar when the host has no picture. This is on by default. Author pictures, in Preferences under Accounts, limits it to the host alone, or turns it off.</li>
+    <li><strong>Updates</strong>: once a day Catree asks GitHub which version is the latest, and tells you when there is a newer one. The request says nothing about you or your repositories, and Catree downloads and installs nothing. This is on by default. Check automatically, once a day, in Preferences under About, turns it off; Catree then asks only when you press Check for updates.</li>
     <li><strong>AI</strong>: off until you choose a service and give your own key. When you press a button that uses it, Catree sends that service what the button says it will: the changes you are working on, and depending on the feature, recent commit messages, the contents of a pull request, the two sides of a conflict, or the review rules you wrote. With a model running on your own computer, none of this leaves it.</li>
   </ul>
   <p>Links in the app, as those of its About page, open in your browser.</p>
 
   <h3>Third parties</h3>
-  <p>Only those you use Catree with. Each handles what it receives under its own policy.</p>
+  <p>Those you use Catree with, and GitHub for the check for updates. Each handles what it receives under its own policy.</p>
   <ul>
     <li><strong>The host of your repositories</strong>: GitHub, GitLab, or the server your remotes name.</li>
     <li><strong>Gravatar</strong>: for author pictures, unless you turn that off.</li>
+    <li><strong>GitHub</strong>: for the check for updates, unless you turn that off.</li>
     <li><strong>The AI service you choose</strong>, if you turn AI on.</li>
   </ul>
 

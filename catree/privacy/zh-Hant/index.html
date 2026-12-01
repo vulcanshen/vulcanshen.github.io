@@ -23,7 +23,7 @@
 
   <h2>隱私權政策</h2>
   <p class="meta">最後更新：2026 年 12 月 1 日</p>
-  <p class="lead">Catree 不收集任何資料。會離開你電腦的資料，只會送到你要它連的那些服務，而且只在你用到相關功能的時候。</p>
+  <p class="lead">Catree 不收集任何資料。會離開你電腦的資料，只會送到你要它連的那些服務，而且只在你用到相關功能的時候；另外，Catree 每天會向 GitHub 查一次有沒有新版。</p>
 
   <h3>Catree 收集哪些資料</h3>
   <p>完全不收集。不用註冊帳號，沒有使用分析、沒有當機回報，也沒有廣告。開發者沒有架設任何伺服器，Catree 不會把任何東西傳給開發者。</p>
@@ -31,27 +31,29 @@
   <h3>資料存在哪裡</h3>
   <p>都在你的電腦上：</p>
   <ul>
-    <li><strong>設定</strong>：存在你使用者設定檔裡的一個檔案，包含你開過的 repo 清單和視窗的大小。</li>
+    <li><strong>設定</strong>：存在你使用者設定檔裡的一個檔案，包含你開過的 repo 清單、視窗的大小，以及上次檢查更新查到的最新版本和查詢時間。</li>
     <li><strong>登入資料和 API key</strong>：GitHub、GitLab 帳號的 token，以及 AI 服務的 key，都存在系統的密碼管理機制裡（macOS 的鑰匙圈、Windows 的認證管理員、Linux 的 Secret Service），不是存成檔案。Catree 不會去讀你電腦上其他工具的登入資料。</li>
     <li><strong>作者頭像</strong>：找到之後存在設定旁邊的資料夾裡。</li>
     <li><strong>Catree 對 repo 做過的操作紀錄</strong>（用來復原）：存在那個 repo 最上層名為 <code>.catree</code> 的資料夾，git 會忽略它。</li>
   </ul>
 
   <h3>哪些資料會離開你的電腦，什麼時候</h3>
-  <p>Catree 只有在下面這些功能會連到其他電腦。每一項都可以不用，其中兩項可以關掉。</p>
+  <p>Catree 只有在下面這些功能會連到其他電腦。每一項都可以不用，其中三項可以關掉。</p>
   <ul>
     <li><strong>Git 的 remote</strong>：fetch、pull、push 和 clone 會連到你的 repo 的 remote 所指的伺服器，跟 git 本身一樣。預設情況下，Catree 還會每五分鐘 fetch 一次你開著的 repo；到偏好設定「一般」裡的「背景自動抓取」可以調整頻率或關掉。</li>
     <li><strong>GitHub 和 GitLab</strong>：登入之後，Catree 會向主機查詢你的 repo 的 PR 或 MR；你在上面寫的內容（PR、留言、review、修改建議），會在你選擇送出時傳給主機。</li>
     <li><strong>作者頭像</strong>：為了顯示 commit 作者頭像，Catree 會把該作者的 email 傳給 repo 所在的主機；主機沒有頭像時，再把 email 的雜湊值傳給 Gravatar。這項功能預設是開啟的。到偏好設定「帳號」裡的「作者頭像」，可以改成只問主機，或完全關掉。</li>
+    <li><strong>檢查更新</strong>：Catree 每天會向 GitHub 查詢一次最新的版本，有新版時通知你。這個請求不包含任何關於你或你的 repo 的資料，Catree 也不會下載或安裝任何東西。這項功能預設是開啟的。到偏好設定「關於」裡取消勾選「每天自動檢查一次」就能關掉；之後只有在你按「檢查更新」時才會查詢。</li>
     <li><strong>AI</strong>：在你選好服務、填上自己的 key 之前都是關閉的。當你按下會用到 AI 的按鈕時，Catree 會把按鈕上說明的內容傳給那個服務：你正在處理的修改，以及依功能而定的近期 commit 訊息、PR 的內容、衝突的兩邊，或你寫的 review 原則。如果用的是你自己電腦上跑的模型，這些資料都不會離開這台電腦。</li>
   </ul>
   <p>app 裡的連結（例如「關於」頁面上的）會用你的瀏覽器打開。</p>
 
   <h3>第三方</h3>
-  <p>只有你搭配 Catree 使用的那些服務。它們各自依照自己的政策處理收到的資料。</p>
+  <p>你搭配 Catree 使用的那些服務，加上用來檢查更新的 GitHub。它們各自依照自己的政策處理收到的資料。</p>
   <ul>
     <li><strong>你的 repo 所在的主機</strong>：GitHub、GitLab，或你的 remote 所指的伺服器。</li>
     <li><strong>Gravatar</strong>：用來顯示作者頭像，除非你把它關掉。</li>
+    <li><strong>GitHub</strong>：用來檢查更新，除非你把它關掉。</li>
     <li><strong>你選用的 AI 服務</strong>：只在你開啟 AI 功能時。</li>
   </ul>
 
