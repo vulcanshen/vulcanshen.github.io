@@ -575,7 +575,8 @@ a {
   transform: perspective(1600px) rotateY(6deg) rotateX(2deg);
 }
 
-.spread-visual.screen video {
+.spread-visual.screen video,
+.spread-visual.screen img {
   display: block;
   width: 100%;
   height: auto;

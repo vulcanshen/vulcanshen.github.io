@@ -13,7 +13,7 @@ App Store Connect 的「行銷網址」、「支援網址」與「隱私權政�
 ## 結構
 
 ```
-index.html            首頁：只有深色。Apple apps、瀏覽器擴充功能各作品一段跨版的展示；Terminal apps 是一個有分頁的終端機視窗；最上面的 hero 是線框火山，不放任何 app，新增 app 不用改它
+index.html            首頁：只有深色。Apple apps、Desktop apps（跨平台的桌面 app）、瀏覽器擴充功能各作品一段跨版的展示；Terminal apps 是一個有分頁的終端機視窗；最上面的 hero 是線框火山，不放任何 app，新增 app 不用改它
 home.css              首頁的樣式
 favicon.svg           網站的 icon，首頁頂部列也用它；favicon.ico、apple-touch-icon.png 是從它轉出來的 PNG 版本
 og.jpg                首頁分享到社群時的預覽圖（1200×630），刻意不放任何 app，新增 app 不用改它
@@ -36,12 +36,12 @@ icons/                首頁上其他作品的 icon（<名稱>.svg）
 1. **支援頁與隱私權政策**：把 `template/support/`、`template/privacy/`（連同裡面的 `zh-Hant/`）複製成 `<app>/support/`、`<app>/privacy/`，把 `{{…}}` 換掉、照註解填內容，最後刪掉註解。這兩頁每個 app 都長一樣，只換內容，不改版面與樣式。
 2. **推廣頁**：`<app>/index.html` 依該 app 的特性與受眾自己設計，版面、文案、樣式、中英文怎麼分都由各 app 決定，不跟其他 app 統一。樣式放在該 app 的資料夾裡（例如 `alphade/promo.css`），不要加進共用的 `style.css`。
 3. **icon**：放 `<app>/icon.png`，有深色版就再放 `icon-dark.png`。
-4. **首頁與上面的表格**：各加一行，在該 app 的分支加；表頭在 main。首頁的 Apple apps 那一區，照現有的 `<article class="spread">` 複製一段，左右跟上一段相反（加或拿掉 `flip`）：
+4. **首頁與上面的表格**：各加一行，在該 app 的分支加；表頭在 main。首頁的 Apple apps 那一區（跨平台的桌面 app 放 Desktop apps），照現有的 `<article class="spread">` 複製一段，左右跟上一段相反（加或拿掉 `flip`）：
    - `style="--brand: R, G, B"` 設 app 的主色（逗號分隔的 RGB），按鈕、光暈、背景的空心大字都用它。
    - `.ghost` 是背景的空心大字，寫 app 名稱。
    - 名稱上方的 `.overline` 寫平台（例如 `Mac`、`iPhone · iPad`），`h3` 放 icon 與名稱、連到推廣頁；中文簡介整句連到中文推廣頁（沒有另外做中文頁的話連到同一頁）。
    - 按鈕是下載或商店（`.btn`）加上 `Learn more`（`.more`，連到推廣頁）；下面一排連到支援頁與隱私權政策（英文連英文頁，中文連 `zh-Hant/`）。
-   - 右側或左側的 `.spread-visual` 放 app 本身的畫面：Mac app 用推廣頁的錄影（`<video data-play …>`，會在捲到時才播放），iPhone app 用兩張截圖。
+   - 右側或左側的 `.spread-visual` 放 app 本身的畫面：Mac 與桌面 app 用推廣頁的錄影（`<video data-play …>`，會在捲到時才播放），還沒有錄影時先放一張截圖（`<img>`，寫寬高與 `loading="lazy"`）；iPhone app 用兩張截圖。
 5. **搜尋引擎**：每一頁的 `<title>` 下一行放 `<link rel="canonical" href="https://vulcanshen.github.io/<這一頁的路徑>/">`（範本裡已經有，換掉 `{{app}}` 就好），並把每一頁的網址加進 `sitemap.xml`，`lastmod` 寫最後修改的日期。推廣頁另外要有 `<meta name="description">` 和 Open Graph 分享圖。
 
 ## 首頁上的其他作品
