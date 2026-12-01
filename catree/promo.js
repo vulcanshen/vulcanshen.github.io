@@ -1,16 +1,18 @@
 // The trails of paw prints behind the page: two, one up each side. A cat
 // walks each: its prints come one after the other from the foot of the
 // window to its top, a step to one side then to the other, as the graph
-// draws a branch; the trail stays a moment, fades as it came, the first
-// print first, and another cat comes,
-// by another way and in another colour. Asked for less motion, the trails
-// are there and nothing walks.
+// draws a branch. A print lasts as long as half the walk takes, so that
+// the first ones go as the cat is halfway up, and the trail is never more
+// than half the window long. At the top, another cat sets out from the
+// foot, by another way and in another colour, while the last prints of
+// the one before go. Asked for less motion, the trails are there and
+// nothing walks.
 (() => {
   const svg = document.querySelector(".trails");
   if (!svg) return;
   const colors = ["#cba6f7", "#74c7ec", "#fab387", "#a6e3a1", "#f5c2e7", "#89b4fa"];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !("animate" in Element.prototype);
-  const pace = 300, shown = 260, stay = 2600, fade = 1500, rest = 900; // milliseconds
+  const pace = 300, shown = 260, fade = 1200; // milliseconds: a step, a print coming, a print going
   let walks = 0, timers = [];
 
   // The prints of one walk up a side: where each falls, and how it is turned.
@@ -43,19 +45,17 @@
     const prints = trail(side, at);
     if (still) return;
     const full = getComputedStyle(prints[0]).opacity; // as the stylesheet has it, fainter on a narrow window
+    // How long a print lasts: until the cat is half the window further.
+    const life = prints.length / 2 * pace, all = shown + life + fade;
     prints.forEach((use, i) => {
       use.style.opacity = 0;
-      use.animate([{ opacity: 0 }, { opacity: full }], { duration: shown, delay: i * pace, fill: "forwards", easing: "ease-out" });
+      const coming = use.animate(
+        [{ opacity: 0 }, { opacity: full, offset: shown / all }, { opacity: full, offset: (shown + life) / all }, { opacity: 0 }],
+        { duration: all, delay: i * pace });
+      coming.onfinish = () => use.remove();
     });
-    // They go as they came: the first made first, at the pace of the walk.
-    const walked = prints.length * pace + shown;
-    timers.push(setTimeout(() => {
-      prints.forEach((use, i) => use.animate([{ opacity: full }, { opacity: 0 }], { duration: fade, delay: i * pace, fill: "forwards", easing: "ease-in" }));
-    }, walked + stay));
-    timers.push(setTimeout(() => {
-      prints.forEach(use => use.remove());
-      walk(side, at);
-    }, walked + stay + prints.length * pace + fade + rest));
+    // At the top, the next sets out from the foot.
+    timers.push(setTimeout(() => walk(side, at), prints.length * pace));
   };
 
   const start = () => {
