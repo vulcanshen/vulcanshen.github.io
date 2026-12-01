@@ -55,8 +55,8 @@ code { font: 0.92em ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   pointer-events: none;
   background: linear-gradient(180deg, var(--base) 0%, var(--mantle) 38%, var(--crust) 100%);
 }
-.trails use { opacity: 0.13; }
-@media (max-width: 900px) { .trails use { opacity: 0.07; } }
+.trails use { opacity: 0.26; }
+@media (max-width: 900px) { .trails use { opacity: 0.12; } }
 
 header, main, footer { position: relative; z-index: 1; }
 
