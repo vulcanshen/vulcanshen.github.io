@@ -1,7 +1,8 @@
 // The trails of paw prints behind the page: two, one up each side. A cat
 // walks each: its prints come one after the other from the foot of the
 // window to its top, a step to one side then to the other, as the graph
-// draws a branch; the trail stays a moment, fades, and another cat comes,
+// draws a branch; the trail stays a moment, fades as it came, the first
+// print first, and another cat comes,
 // by another way and in another colour. Asked for less motion, the trails
 // are there and nothing walks.
 (() => {
@@ -46,14 +47,15 @@
       use.style.opacity = 0;
       use.animate([{ opacity: 0 }, { opacity: full }], { duration: shown, delay: i * pace, fill: "forwards", easing: "ease-out" });
     });
+    // They go as they came: the first made first, at the pace of the walk.
     const walked = prints.length * pace + shown;
     timers.push(setTimeout(() => {
-      prints.forEach(use => use.animate([{ opacity: full }, { opacity: 0 }], { duration: fade, fill: "forwards", easing: "ease-in" }));
+      prints.forEach((use, i) => use.animate([{ opacity: full }, { opacity: 0 }], { duration: fade, delay: i * pace, fill: "forwards", easing: "ease-in" }));
     }, walked + stay));
     timers.push(setTimeout(() => {
       prints.forEach(use => use.remove());
       walk(side, at);
-    }, walked + stay + fade + rest));
+    }, walked + stay + prints.length * pace + fade + rest));
   };
 
   const start = () => {
