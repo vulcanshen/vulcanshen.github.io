@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catree · 用貓腳印畫出 commit 歷史的 git 工具</title>
+  <link rel="canonical" href="https://vulcanshen.github.io/catree/zh-Hant/">
+  <meta name="description" content="Catree 是開源的 git 圖形介面，Mac、Windows、Linux 都能用。它用貓腳印畫出 commit 的線圖，可以一次比較好幾個 commit，而且自帶 git。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vulcanshen.github.io/catree/zh-Hant/">
+  <meta property="og:site_name" content="Vulcan Shen">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Catree · 用貓腳印畫出 commit 歷史的 git 工具">
+  <meta property="og:description" content="開源的 git 圖形介面，Mac、Windows、Linux 都能用。貓腳印畫成的線圖、一次比較好幾個 commit、自帶 git。">
+  <meta property="og:image" content="https://vulcanshen.github.io/catree/og-zh-Hant.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Catree：用貓腳印畫出你的 git 歷史。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://vulcanshen.github.io/catree/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://vulcanshen.github.io/catree/zh-Hant/">
+  <link rel="alternate" hreflang="x-default" href="https://vulcanshen.github.io/catree/">
+  <link rel="stylesheet" href="../promo.css">
+</head>
+<body>
+<svg class="trails" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="paw" viewBox="0 0 100 100">
+      <ellipse cx="13" cy="47" rx="11" ry="14" transform="rotate(-22 13 47)"/>
+      <ellipse cx="34" cy="21" rx="12" ry="16" transform="rotate(-8 34 21)"/>
+      <ellipse cx="66" cy="21" rx="12" ry="16" transform="rotate(8 66 21)"/>
+      <ellipse cx="87" cy="47" rx="11" ry="14" transform="rotate(22 87 47)"/>
+      <path d="M50 44 C62 44 68 56 74 64 C80 71 88 74 88 82 C88 90 80 94 72 92 C64 90 58 86 50 86 C42 86 36 90 28 92 C20 94 12 90 12 82 C12 74 20 71 26 64 C32 56 38 44 50 44 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./"><img src="../icon.png" alt="">Catree</a>
+      <nav>
+        <a href="https://github.com/vulcanshen/catree">GitHub</a>
+        <a href="../support/zh-Hant/">支援</a>
+        <details class="langs">
+          <summary>語言</summary>
+          <ul>
+            <li><a href="../" lang="en" hreflang="en">English</a></li>
+            <li><a href="./" aria-current="page">繁體中文</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+    <img class="icon" src="../icon.png" width="112" height="112" alt="">
+    <h1>你的 git 歷史，<br><span>用貓腳印畫出來。</span></h1>
+    <p class="pitch">Catree 是開源的 git 圖形介面，Mac、Windows、Linux 都能用。它把 commit 歷史畫成一眼就看得懂的線圖，而且自帶 git。</p>
+    <div class="actions">
+      <a class="download" href="https://github.com/vulcanshen/catree/releases">下載 beta 版</a>
+      <a class="quiet" href="https://github.com/vulcanshen/catree">GitHub 上的原始碼</a>
+    </div>
+    <p class="fineprint">免費 · 開源 · macOS、Windows、Linux</p>
+    <img class="shot hero-shot" src="../media/graph-paws.jpg" width="2400" height="1400"
+         alt="Catree 開著一個 repo：左邊是分支清單，中間是用貓腳印畫成的 commit 線圖，右邊是選取的 commit。">
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-mauve">graph</span></p>
+      <h2>貓腳印或圓點，隨你選。</h2>
+      <p class="intro">每條分支有自己的顏色。commit 是一個個貓腳印，兩條足跡會合的地方是 merge，腳印比較大。不喜歡的話，切換一個設定，同一份歷史就改用圓點和直線來畫。</p>
+      <div class="swap">
+        <input type="radio" name="look" id="look-paws" checked>
+        <input type="radio" name="look" id="look-dots">
+        <div class="seg" role="presentation">
+          <label for="look-paws">貓腳印</label>
+          <label for="look-dots">圓點</label>
+        </div>
+        <div class="frames">
+          <img class="shot paws" src="../media/graph-paws.jpg" width="2400" height="1400" loading="lazy"
+               alt="用貓腳印沿著足跡畫成的線圖。">
+          <img class="shot dots" src="../media/graph-dots.jpg" width="2400" height="1400" loading="lazy"
+               alt="同一張線圖，改用圓點和直線來畫。">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-sapphire">compare</span></p>
+      <h2>比較兩個 commit，或者五個。</h2>
+      <p class="intro">比較兩個 commit 你一定做過。Catree 可以一次比好幾個，你挑幾個就並排幾個。</p>
+      <ol class="steps">
+        <li>
+          <img class="shot" src="../media/pair.jpg" width="1700" height="900" loading="lazy"
+               alt="線圖上選了兩個 commit，右邊的面板列出兩者之間不同的檔案。">
+          <div class="text">
+            <h3>選兩個</h3>
+            <p>線圖旁邊的面板會直接顯示它們之間的差異。你先選的那個是基準。</p>
+          </div>
+        </li>
+        <li>
+          <img class="shot" src="../media/several.jpg" width="1700" height="900" loading="lazy"
+               alt="選了三個 commit，面板上出現一個比較它們的按鈕。">
+          <div class="text">
+            <h3>再多選幾個</h3>
+            <p>按一個按鈕，就把它們帶到「比較」畫面。</p>
+          </div>
+        </li>
+        <li>
+          <img class="shot" src="../media/compare.jpg" width="2040" height="1000" loading="lazy"
+               alt="「比較」畫面：三個 commit 各佔一欄，列出每一個跟基準不同的檔案。">
+          <div class="text">
+            <h3>並排著看</h3>
+            <p>每一欄列出它跟基準不一樣的檔案：新增的、改過的、不見的、改了名字的。換任何一個 commit 當基準，所有內容就從它重新比一次。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-green">everyday</span></p>
+      <h2>每天要做的事，這裡都有。</h2>
+      <p class="intro">stage、commit、開分支、merge、rebase，做錯了也能退回去。</p>
+      <img class="shot" src="../media/diff-dark.jpg" width="2400" height="1400" loading="lazy"
+           alt="某個 commit 裡的一個檔案，修改前和修改後左右並排。">
+      <ul class="grid">
+        <li><h3>只 stage 一行</h3><p>可以 stage 整個檔案、一個區塊，或其中的一行。</p></li>
+        <li><h3>復原</h3><p>Catree 記得它對分支做過什麼，可以退回去。</p></li>
+        <li><h3>三欄解衝突</h3><p>左右各是一邊的版本，中間是合併的結果。</p></li>
+        <li><h3>Pull request</h3><p>開 PR、review、在某幾行留言、提出和套用修改建議、合併。GitHub 和 GitLab 都行，自己架的主機也可以。</p></li>
+        <li><h3>檔案歷史與 blame</h3><p>檔案改過名字也能一路追下去；查某一行是誰寫的，被搬移過的程式碼也查得到。</p></li>
+        <li><h3>還有這些</h3><p>worktree、submodule、Git LFS、終端機、指令面板、主題。介面有英文和繁體中文。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-sapphire ai">AI</span></p>
+      <h2>AI 只提建議，決定權在你。</h2>
+      <p class="intro">在你打開之前，它一直是關的。用的是你自己的 key，或你自己電腦上跑的模型。每個按鈕在你按下去之前，都會先說明會送出什麼；它不會替你 commit、送出或發布任何東西。</p>
+      <img class="shot" src="../media/ai-split-dark.jpg" width="2400" height="1400" loading="lazy"
+           alt="一個對話框：AI 建議把一整天的修改拆成兩個 commit，每個都有可以修改的訊息，另外有一個檔案沒被放進任何一個。">
+      <ul class="grid">
+        <li><h3>把一整天的修改拆開</h3><p>它會建議怎麼拆成幾個 commit，每個都附上訊息。訊息可以改，也可以把某個檔案留在外面。</p></li>
+        <li><h3>先幫你把 PR 看過一遍</h3><p>照你寫的 review 原則來看。找到的問題會變成草稿留言，要送出哪幾則由你決定。</p></li>
+        <li><h3>需要文字的時候</h3><p>commit 訊息、PR 的說明、分支的名字、一批 commit 的摘要。</p></li>
+      </ul>
+      <p class="note">只要是相容 OpenAI 格式的服務都能用。目前實際測試過的是 Gemini 和 Claude，其他服務可以選，但還沒有測試過。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap trio">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+        </svg>
+        <h3>自帶 git。</h3>
+        <p>不用另外安裝任何東西。它讀的是同一份 <code>~/.gitconfig</code>，你原本的設定照樣有效。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+        </svg>
+        <h3>不碰別人的東西。</h3>
+        <p>它不會去讀你電腦上其他工具的登入資料。token 和 key 都存在系統的鑰匙圈裡。詳見<a href="../privacy/zh-Hant/">隱私權政策</a>。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/>
+        </svg>
+        <h3>開源。</h3>
+        <p>自由軟體，採用 GPL 授權。<a href="https://github.com/vulcanshen/catree">原始碼</a>可以看，也可以改。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <img src="../icon.png" width="96" height="96" alt="">
+      <h2>Catree</h2>
+      <p class="intro">目前還在 beta 階段：macOS 上每天都在用，Windows 和 Linux 還比較新。<a href="https://github.com/vulcanshen/catree/issues">哪裡壞了請告訴我</a>。</p>
+      <a class="download" href="https://github.com/vulcanshen/catree/releases">下載 beta 版</a>
+      <p class="fineprint">macOS 13 以上，Apple Silicon · Windows，x64 · Linux，x64 和 ARM64</p>
+      <div class="cmds">
+        <div class="brew-cmd">
+          <p>macOS，用 Homebrew</p>
+          <div class="cmd"><code><span aria-hidden="true">$ </span>brew install --cask vulcanshen/tap/catree</code><button type="button" class="copy" data-copy="brew install --cask vulcanshen/tap/catree" aria-label="複製"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></div>
+        </div>
+        <div class="brew-cmd">
+          <p>Windows，用 Scoop</p>
+          <div class="cmd"><code><span aria-hidden="true">&gt; </span>scoop bucket add vulcanshen https://github.com/vulcanshen/scoop-bucket<br><span aria-hidden="true">&gt; </span>scoop install catree</code><button type="button" class="copy" data-copy="scoop bucket add vulcanshen https://github.com/vulcanshen/scoop-bucket; scoop install catree" aria-label="複製"><svg class="clip" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></div>
+        </div>
+      </div>
+      <p class="tip">Catree 免費、沒有廣告。如果它幫你省了時間，可以<span>到 Ko-fi 請我喝杯咖啡</span>。</p>
+      <a class="kofi" href="https://ko-fi.com/vulcanshen"><img src="../media/kofi.png" width="198" height="40" alt="Support me on Ko-fi" lang="en"></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="../support/zh-Hant/">支援</a>
+      <a href="../privacy/zh-Hant/">隱私權政策</a>
+      <a href="https://github.com/vulcanshen/catree">GitHub</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="../../">所有 app</a>
+    </nav>
+    <span>© 2026 Vulcan Shen</span>
+  </div>
+</footer>
+<script>
+  // Close the language menu on a click outside it, or on Esc.
+  const langs = document.querySelector(".langs");
+  document.addEventListener("click", e => { if (!langs.contains(e.target)) langs.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") langs.open = false; });
+</script>
+<script src="../promo.js"></script>
+</body>
+</html>
