@@ -189,6 +189,14 @@
       <p class="kicker"><span class="ref c-pink">undo</span></p>
       <h2>做錯了？按復原就好。</h2>
       <p class="intro">rebase 錯分支、reset 過頭、discard 錯檔案？Catree 對分支做的事都能復原、重做，discard 也會留備份，不用去翻 reflog。已經送到遠端的動作，例如 push 或合併好的 PR，就沒辦法收回。</p>
+      <figure class="undo-shot">
+        <div class="frame">
+          <img class="shot" src="../media/zh-Hant/undo-dark.jpg" width="2400" height="1400" loading="lazy"
+               alt="reset 過頭之後：main 落後 origin/main 四個 commit，工具列上的「復原」可以按，能把它退回去。">
+          <span class="ring" aria-hidden="true"></span>
+        </div>
+        <figcaption>reset 過頭了：main 比原本退了四個 commit。按一下「復原」就回來。</figcaption>
+      </figure>
       <ul class="grid two">
         <li><h3>實際操作交給真正的 git</h3><p>Catree 自帶 git，由它來執行操作，而不是自己重寫一套 git。</p></li>
         <li><h3>AI 碰不到你的 repo</h3><p>它只提建議，不會替你 commit、送出或發布。</p></li>
