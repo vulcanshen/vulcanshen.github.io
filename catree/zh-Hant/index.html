@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catree · 用貓腳印畫出 commit 歷史的 git 工具</title>
+  <title>Catree · 把 commit 並排來看的 git 工具</title>
   <link rel="canonical" href="https://vulcanshen.github.io/catree/zh-Hant/">
-  <meta name="description" content="Catree 是開源的 git 圖形介面，Mac、Windows、Linux 都能用。它用貓腳印畫出 commit 的線圖，可以一次比較好幾個 commit，而且自帶 git。">
+  <meta name="description" content="Catree 是開源的 git 圖形介面，Mac、Windows、Linux 都能用。它把 commit 歷史橫向攤開，挑幾個 commit 就並排比較幾個，而且自帶 git。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vulcanshen.github.io/catree/zh-Hant/">
   <meta property="og:site_name" content="Vulcan Shen">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="Catree · 用貓腳印畫出 commit 歷史的 git 工具">
-  <meta property="og:description" content="開源的 git 圖形介面，Mac、Windows、Linux 都能用。貓腳印畫成的線圖、一次比較好幾個 commit、自帶 git。">
+  <meta property="og:title" content="Catree · 把 commit 並排來看的 git 工具">
+  <meta property="og:description" content="開源的 git 圖形介面，Mac、Windows、Linux 都能用。歷史橫向攤開、任意幾個 commit 並排比較、自帶 git。">
   <meta property="og:image" content="https://vulcanshen.github.io/catree/og-zh-Hant.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Catree：用貓腳印畫出你的 git 歷史。">
+  <meta property="og:image:alt" content="Catree：你的 git 歷史，並排攤開。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="en" href="https://vulcanshen.github.io/catree/">
   <link rel="alternate" hreflang="zh-Hant" href="https://vulcanshen.github.io/catree/zh-Hant/">
@@ -52,8 +52,8 @@
       </nav>
     </div>
     <img class="icon" src="../icon.png" width="112" height="112" alt="">
-    <h1>你的 git 歷史，<br><span>用貓腳印畫出來。</span></h1>
-    <p class="pitch">Catree 是開源的 git 圖形介面，Mac、Windows、Linux 都能用。它把 commit 歷史畫成一眼就看得懂的線圖，而且自帶 git。</p>
+    <h1>你的 git 歷史，<br><span>並排攤開。</span></h1>
+    <p class="pitch">不用再一個個點開 commit。把歷史橫向攤開，每個 commit 一欄、改到的檔案列在下面；或挑出任意幾個 commit 並排比較。想要的話，還能畫成貓腳印。</p>
     <div class="platforms">
       <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-macos-arm64.dmg">下載 macOS 版</a>
       <a class="get" data-os="win" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-windows-x64-setup.exe">下載 Windows 版</a>
@@ -65,30 +65,30 @@
         </ul>
       </details>
     </div>
-    <p class="fineprint">免費 · 開源 · beta 階段</p>
-    <img class="shot hero-shot" src="../media/zh-Hant/graph-paws.jpg" width="2400" height="1400"
-         alt="Catree 開著一個 repo：左邊是分支清單，中間是用貓腳印畫成的 commit 線圖，右邊是選取的 commit。">
+    <p class="fineprint">免費開源 · 自帶 git · AI 只建議，不替你決定 · beta 階段</p>
+    <img class="shot hero-shot" src="../media/zh-Hant/across.jpg" width="2400" height="1120"
+         alt="Catree 把歷史橫向攤開：左邊是分支清單，上方是貓腳印足跡，下面每個 commit 一欄，列出訊息和改到的檔案。">
   </div>
 </header>
 
 <main>
   <section>
     <div class="wrap">
-      <p class="kicker"><span class="ref c-mauve">graph</span></p>
-      <h2>貓腳印或圓點，隨你選。</h2>
-      <p class="intro">每條分支有自己的顏色。commit 是一個個貓腳印，兩條足跡會合的地方是 merge，腳印比較大。不喜歡的話，切換一個設定，同一份歷史就改用圓點和直線來畫。</p>
+      <p class="kicker"><span class="ref c-peach">sideways</span></p>
+      <h2>把歷史轉個方向。</h2>
+      <p class="intro">大多數 git 介面都把 commit 一列一列往上疊，想知道某個 commit 改了什麼，就得點它、再到另一個面板看，一次一個。Catree 把線圖轉九十度：每個 commit 一欄，改到的檔案列在下面。一個檔案在整條分支上怎麼演變，一次都不用點就看得完。</p>
       <div class="swap">
-        <input type="radio" name="look" id="look-paws" checked>
-        <input type="radio" name="look" id="look-dots">
+        <input type="radio" name="layout" id="layout-across" checked>
+        <input type="radio" name="layout" id="layout-rows">
         <div class="seg" role="presentation">
-          <label for="look-paws">貓腳印</label>
-          <label for="look-dots">圓點</label>
+          <label for="layout-across">橫向</label>
+          <label for="layout-rows">直向</label>
         </div>
         <div class="frames">
-          <img class="shot paws" src="../media/zh-Hant/graph-paws.jpg" width="2400" height="1400" loading="lazy"
-               alt="用貓腳印沿著足跡畫成的線圖。">
-          <img class="shot dots" src="../media/zh-Hant/graph-dots.jpg" width="2400" height="1400" loading="lazy"
-               alt="同一張線圖，改用圓點和直線來畫。">
+          <img class="shot across" src="../media/zh-Hant/across.jpg" width="2400" height="1120" loading="lazy"
+               alt="歷史橫向攤開：貓腳印足跡由左往右走，下面每個 commit 一欄，列出訊息和改到的檔案。">
+          <img class="shot rows" src="../media/zh-Hant/rows.jpg" width="2400" height="1120" loading="lazy"
+               alt="同一份歷史的直向畫面：線圖沿著左邊往下走，一個 commit 一列。">
         </div>
       </div>
     </div>
@@ -97,8 +97,8 @@
   <section class="alt">
     <div class="wrap">
       <p class="kicker"><span class="ref c-sapphire">compare</span></p>
-      <h2>比較兩個 commit，或者更多。</h2>
-      <p class="intro">比較兩個 commit 你一定做過。Catree 可以一次比好幾個，你挑幾個就並排幾個。</p>
+      <h2>挑你要的 commit 來比，要幾個都行。</h2>
+      <p class="intro">比較兩個 commit 你一定做過。挑出你在意的那幾個，不必相鄰，Catree 會把它們並排；數量不限，橫向捲動就能看完。</p>
       <ol class="steps">
         <li>
           <img class="shot" src="../media/zh-Hant/pair.jpg" width="1700" height="900" loading="lazy"
@@ -130,6 +130,28 @@
 
   <section>
     <div class="wrap">
+      <p class="kicker"><span class="ref c-mauve">graph</span></p>
+      <h2>貓腳印或圓點，隨你選。</h2>
+      <p class="intro">看線圖的時候，心情也可以好一點。每條分支有自己的顏色。commit 是一個個貓腳印，兩條足跡會合的地方是 merge，腳印比較大。不喜歡的話，切換一個設定，同一份歷史就改用圓點和直線來畫。</p>
+      <div class="swap">
+        <input type="radio" name="look" id="look-paws" checked>
+        <input type="radio" name="look" id="look-dots">
+        <div class="seg" role="presentation">
+          <label for="look-paws">貓腳印</label>
+          <label for="look-dots">圓點</label>
+        </div>
+        <div class="frames">
+          <img class="shot paws" src="../media/zh-Hant/graph-paws.jpg" width="2400" height="1400" loading="lazy"
+               alt="用貓腳印沿著足跡畫成的線圖。">
+          <img class="shot dots" src="../media/zh-Hant/graph-dots.jpg" width="2400" height="1400" loading="lazy"
+               alt="同一張線圖，改用圓點和直線來畫。">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
       <p class="kicker"><span class="ref c-green">everyday</span></p>
       <h2>每天要做的事，這裡都有。</h2>
       <p class="intro">stage、commit、開分支、merge、rebase，做錯了也能退回去。</p>
@@ -137,7 +159,7 @@
            alt="某個 commit 裡的一個檔案，修改前和修改後左右並排。">
       <ul class="grid">
         <li><h3>只 stage 一行</h3><p>可以 stage 整個檔案、一個區塊，或其中的一行。</p></li>
-        <li><h3>復原</h3><p>Catree 記得它對分支做過什麼，可以退回去。</p></li>
+        <li><h3>暫存與取回</h3><p>先把手上的修改收起來，要用的時候再拿回來。</p></li>
         <li><h3>三欄解衝突</h3><p>左右各是一邊的版本，中間是合併的結果。</p></li>
         <li><h3>Pull request</h3><p>開 PR、review、在某幾行留言、提出和套用修改建議、合併。GitHub 和 GitLab 都行，自己架的主機也可以。</p></li>
         <li><h3>檔案歷史與 blame</h3><p>檔案改過名字也能一路追下去；查某一行是誰寫的，被搬移過的程式碼也查得到。</p></li>
@@ -146,11 +168,11 @@
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="wrap">
       <p class="kicker"><span class="ref c-sapphire ai">AI</span></p>
-      <h2>AI 只提建議，決定權在你。</h2>
-      <p class="intro">在你打開之前，它一直是關的。用的是你自己的 key，或你自己電腦上跑的模型。每個按鈕在你按下去之前，都會先說明會送出什麼；它不會替你 commit、送出或發布任何東西。</p>
+      <h2>AI 幫你做，不幫你決定。</h2>
+      <p class="intro">AI 的回答會隨你選的模型、你寫的 instructions 而不同；在 Catree 裡，每個人選的都不一樣。所以 Catree 畫出清楚的界線：AI 負責起草，決定由你。它在你打開之前都是關閉的，每個按鈕按下前都會告訴你要送出什麼，也不會替你 commit、送出或發布任何東西。</p>
       <img class="shot" src="../media/zh-Hant/ai-split-dark.jpg" width="2400" height="1400" loading="lazy"
            alt="一個對話框：AI 建議把一整天的修改拆成兩個 commit，每個都有可以修改的訊息，另外有一個檔案沒被放進任何一個。">
       <ul class="grid">
@@ -158,7 +180,19 @@
         <li><h3>先幫你把 PR 看過一遍</h3><p>照你寫的 review 原則來看。找到的問題會變成草稿留言，要送出哪幾則由你決定。</p></li>
         <li><h3>需要文字的時候</h3><p>commit 訊息、PR 的說明、分支的名字、一批 commit 的摘要。</p></li>
       </ul>
-      <p class="note">只要是相容 OpenAI 格式的服務都能用。目前實際測試過的是 Gemini 和 Claude，其他服務可以選，但還沒有測試過。</p>
+      <p class="note">免費，用你自己的 key，或跑在你電腦上的模型，不必另外訂閱。只要是相容 OpenAI 格式的服務都能用。目前實際測試過的是 Gemini 和 Claude，其他服務可以選，但還沒有測試過。</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-pink">undo</span></p>
+      <h2>做錯了？按復原就好。</h2>
+      <p class="intro">rebase 錯分支、reset 過頭、discard 錯檔案？Catree 對分支做的事都能復原、重做，discard 也會留備份，不用去翻 reflog。已經送到遠端的動作，例如 push 或合併好的 PR，就沒辦法收回。</p>
+      <ul class="grid two">
+        <li><h3>實際操作交給真正的 git</h3><p>Catree 自帶 git，由它來執行操作，而不是自己重寫一套 git。</p></li>
+        <li><h3>AI 碰不到你的 repo</h3><p>它只提建議，不會替你 commit、送出或發布。</p></li>
+      </ul>
     </div>
   </section>
 
@@ -204,6 +238,7 @@
           </ul>
         </details>
       </div>
+      <p class="fineprint windows">尚未簽章，第一次執行時 Windows 會跳出警告：按「其他資訊」，再按「仍要執行」。</p>
       <p class="fineprint">macOS 13 以上，Apple Silicon · Windows x64，另有<a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-windows-x64-portable.zip">免安裝版</a> · <a href="https://github.com/vulcanshen/catree/releases">所有版本</a></p>
       <div class="cmds">
         <div class="brew-cmd">

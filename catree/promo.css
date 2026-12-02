@@ -186,6 +186,8 @@ section.alt { background: linear-gradient(180deg, rgb(24 24 37 / 0.72), rgb(17 1
 .c-mauve { color: var(--mauve); }
 .c-sapphire { color: var(--sapphire); }
 .c-green { color: var(--green); }
+.c-peach { color: var(--peach); }
+.c-pink { color: var(--pink); }
 .ref.ai { background: var(--sapphire); color: var(--crust); border-color: var(--sapphire); }
 
 h2 {
@@ -218,13 +220,19 @@ h3 { margin: 0 0 6px; font-size: 18px; font-weight: 650; }
 }
 .seg label:hover { color: var(--text); }
 #look-paws:checked ~ .seg label[for="look-paws"],
-#look-dots:checked ~ .seg label[for="look-dots"] { background: var(--base); color: var(--text); }
+#look-dots:checked ~ .seg label[for="look-dots"],
+#layout-across:checked ~ .seg label[for="layout-across"],
+#layout-rows:checked ~ .seg label[for="layout-rows"] { background: var(--base); color: var(--text); }
 #look-paws:focus-visible ~ .seg label[for="look-paws"],
-#look-dots:focus-visible ~ .seg label[for="look-dots"] { outline: 2px solid var(--mauve); outline-offset: 2px; }
+#look-dots:focus-visible ~ .seg label[for="look-dots"],
+#layout-across:focus-visible ~ .seg label[for="layout-across"],
+#layout-rows:focus-visible ~ .seg label[for="layout-rows"] { outline: 2px solid var(--mauve); outline-offset: 2px; }
 .frames { display: grid; margin-top: 22px; }
 .frames img { grid-area: 1 / 1; transition: opacity 0.25s ease; }
 #look-paws:checked ~ .frames .dots,
-#look-dots:checked ~ .frames .paws { opacity: 0; }
+#look-dots:checked ~ .frames .paws,
+#layout-across:checked ~ .frames .rows,
+#layout-rows:checked ~ .frames .across { opacity: 0; }
 
 /* The steps of a comparison, each with its picture. */
 .steps { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 56px; counter-reset: step; }
@@ -257,6 +265,7 @@ h3 { margin: 0 0 6px; font-size: 18px; font-weight: 650; }
   gap: 32px 36px;
 }
 .grid p { margin: 0; color: var(--subtext); font-size: 16px; }
+.grid.two { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
 section > .wrap > .shot { margin-top: 36px; }
 .note { margin: 32px 0 0; font-size: 15px; color: var(--overlay); max-width: 680px; }
 
@@ -321,7 +330,7 @@ footer a:hover { color: var(--text); }
   section { padding: 68px 0; }
   .steps li, .steps li:nth-child(even) { grid-template-columns: 1fr; gap: 18px; }
   .steps li:nth-child(even) .shot { order: 0; }
-  .grid, .trio { grid-template-columns: 1fr; gap: 26px; }
+  .grid, .grid.two, .trio { grid-template-columns: 1fr; gap: 26px; }
   .topbar nav { gap: 14px; }
   .pitch, .intro { font-size: 18px; }
 }

@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catree · A git client that draws your history in paw prints</title>
+  <title>Catree · A git client that shows your commits side by side</title>
   <link rel="canonical" href="https://vulcanshen.github.io/catree/">
-  <meta name="description" content="Catree is an open-source git client for Mac, Windows and Linux. It draws your history as a graph of paw prints, compares any number of commits, and brings its own git.">
+  <meta name="description" content="Catree is an open-source git client for Mac, Windows and Linux. It lays your history out sideways, compares as many commits as you pick, and brings its own git.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vulcanshen.github.io/catree/">
   <meta property="og:site_name" content="Vulcan Shen">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Catree · A git client that draws your history in paw prints">
-  <meta property="og:description" content="An open-source git client for Mac, Windows and Linux. A graph of paw prints, any number of commits compared, and its own git inside.">
+  <meta property="og:title" content="Catree · A git client that shows your commits side by side">
+  <meta property="og:description" content="An open-source git client for Mac, Windows and Linux. Your history laid out sideways, any number of commits compared, and its own git inside.">
   <meta property="og:image" content="https://vulcanshen.github.io/catree/og-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Catree: your git history, in paw prints.">
+  <meta property="og:image:alt" content="Catree: your git history, side by side.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="en" href="https://vulcanshen.github.io/catree/">
   <link rel="alternate" hreflang="zh-Hant" href="https://vulcanshen.github.io/catree/zh-Hant/">
@@ -52,8 +52,8 @@
       </nav>
     </div>
     <img class="icon" src="icon.png" width="112" height="112" alt="">
-    <h1>Your git history,<br><span>in paw prints.</span></h1>
-    <p class="pitch">Catree is an open-source git client for Mac, Windows and Linux. It draws your history as a graph you read at a glance, and it brings its own git.</p>
+    <h1>Your git history,<br><span>side by side.</span></h1>
+    <p class="pitch">Stop clicking through commits one at a time. Lay your history out sideways, one commit per column with the files it changed beneath, or pick any commits and compare them side by side. In paw prints, if you like.</p>
     <div class="platforms">
       <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-macos-arm64.dmg">Download for macOS</a>
       <a class="get" data-os="win" href="https://github.com/vulcanshen/catree/releases/latest/download/catree-windows-x64-setup.exe">Download for Windows</a>
@@ -65,30 +65,30 @@
         </ul>
       </details>
     </div>
-    <p class="fineprint">Free · Open source · In beta</p>
-    <img class="shot hero-shot" src="media/graph-paws.jpg" width="2400" height="1400"
-         alt="Catree showing a repository: branches in a sidebar, a graph of commits drawn as paw prints in the middle, and the commit selected on the right.">
+    <p class="fineprint">Free and open source · Brings its own git · AI that suggests, never decides · In beta</p>
+    <img class="shot hero-shot" src="media/across.jpg" width="2400" height="1120"
+         alt="Catree with the history laid out sideways: branches in a sidebar, paw-print trails across the top, and below them a column for each commit with its message and the files it changed.">
   </div>
 </header>
 
 <main>
   <section>
     <div class="wrap">
-      <p class="kicker"><span class="ref c-mauve">graph</span></p>
-      <h2>Paw prints, or dots. Your call.</h2>
-      <p class="intro">Every branch has its colour. Commits are paw prints, and a merge is the big one, where two trails meet. If that is not for you, one switch draws the same history with dots and lines.</p>
+      <p class="kicker"><span class="ref c-peach">sideways</span></p>
+      <h2>History, sideways.</h2>
+      <p class="intro">Most git clients stack commits in rows. To see what one changed, you click it and look in another panel, one commit at a time. Catree turns the graph on its side: one column per commit, with the files it changed beneath. Follow a file along a whole branch without a single click.</p>
       <div class="swap">
-        <input type="radio" name="look" id="look-paws" checked>
-        <input type="radio" name="look" id="look-dots">
+        <input type="radio" name="layout" id="layout-across" checked>
+        <input type="radio" name="layout" id="layout-rows">
         <div class="seg" role="presentation">
-          <label for="look-paws">Paw prints</label>
-          <label for="look-dots">Dots</label>
+          <label for="layout-across">Sideways</label>
+          <label for="layout-rows">Rows</label>
         </div>
         <div class="frames">
-          <img class="shot paws" src="media/graph-paws.jpg" width="2400" height="1400" loading="lazy"
-               alt="The graph drawn with paw prints along trails.">
-          <img class="shot dots" src="media/graph-dots.jpg" width="2400" height="1400" loading="lazy"
-               alt="The same graph drawn with dots joined by lines.">
+          <img class="shot across" src="media/across.jpg" width="2400" height="1120" loading="lazy"
+               alt="The history laid out sideways: paw-print trails run left to right, and below them each commit is a column with its message and the files it changed.">
+          <img class="shot rows" src="media/rows.jpg" width="2400" height="1120" loading="lazy"
+               alt="The same history in rows: the graph runs down the side, one commit to a line.">
         </div>
       </div>
     </div>
@@ -97,8 +97,8 @@
   <section class="alt">
     <div class="wrap">
       <p class="kicker"><span class="ref c-sapphire">compare</span></p>
-      <h2>Compare two commits. Or more.</h2>
-      <p class="intro">You have compared two commits before. Catree compares as many as you pick, side by side.</p>
+      <h2>Compare any commits. As many as you like.</h2>
+      <p class="intro">You have compared two commits before. Pick the ones that matter, neighbours or not, and Catree sets them side by side, scrolling sideways through as many as you need.</p>
       <ol class="steps">
         <li>
           <img class="shot" src="media/pair.jpg" width="1700" height="900" loading="lazy"
@@ -130,6 +130,28 @@
 
   <section>
     <div class="wrap">
+      <p class="kicker"><span class="ref c-mauve">graph</span></p>
+      <h2>Paw prints, or dots. Your call.</h2>
+      <p class="intro">Reading a graph can be a little more cheerful. Every branch has its colour. Commits are paw prints, and a merge is the big one, where two trails meet. If that is not for you, one switch draws the same history with dots and lines.</p>
+      <div class="swap">
+        <input type="radio" name="look" id="look-paws" checked>
+        <input type="radio" name="look" id="look-dots">
+        <div class="seg" role="presentation">
+          <label for="look-paws">Paw prints</label>
+          <label for="look-dots">Dots</label>
+        </div>
+        <div class="frames">
+          <img class="shot paws" src="media/graph-paws.jpg" width="2400" height="1400" loading="lazy"
+               alt="The graph drawn with paw prints along trails.">
+          <img class="shot dots" src="media/graph-dots.jpg" width="2400" height="1400" loading="lazy"
+               alt="The same graph drawn with dots joined by lines.">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
       <p class="kicker"><span class="ref c-green">everyday</span></p>
       <h2>The everyday work, all of it.</h2>
       <p class="intro">Stage, commit, branch, merge, rebase, and take it back when you did not mean it.</p>
@@ -137,7 +159,7 @@
            alt="A file of a commit shown side by side, before and after.">
       <ul class="grid">
         <li><h3>Stage a line</h3><p>A whole file, a hunk, or a single line of it.</p></li>
-        <li><h3>Undo</h3><p>Catree remembers what it did to your branches, and takes it back.</p></li>
+        <li><h3>Stash</h3><p>Put your work aside, and bring it back when you are ready.</p></li>
         <li><h3>Conflicts in three panes</h3><p>One side, the other side, and the result between them.</p></li>
         <li><h3>Pull requests</h3><p>Open, review, comment on lines, suggest and apply changes, and merge. On GitHub and GitLab, your own server included.</p></li>
         <li><h3>History and blame</h3><p>Follow a file through its renames, and find who wrote a line, moved code included.</p></li>
@@ -146,11 +168,11 @@
     </div>
   </section>
 
-  <section class="alt">
+  <section>
     <div class="wrap">
       <p class="kicker"><span class="ref c-sapphire ai">AI</span></p>
-      <h2>AI suggests. You decide.</h2>
-      <p class="intro">Off until you turn it on, with your own key, or with a model running on your own computer. Every button says what it will send before you press it, and nothing is committed, sent or posted for you.</p>
+      <h2>AI does the work. You make the call.</h2>
+      <p class="intro">AI answers change with the model you pick and the instructions you write, and in Catree everyone picks their own. So Catree draws a clear line: AI drafts, you decide. It is off until you turn it on, every button says what it will send before you press it, and nothing is committed, sent or posted for you.</p>
       <img class="shot" src="media/ai-split-dark.jpg" width="2400" height="1400" loading="lazy"
            alt="A dialog in which AI proposes two commits for a day of changes, each with a message that can be edited, and one file left out of both.">
       <ul class="grid">
@@ -158,7 +180,19 @@
         <li><h3>A first read of a pull request</h3><p>Against the review rules you wrote. What it finds becomes draft comments, and you choose which to send.</p></li>
         <li><h3>Words, when you want them</h3><p>A commit message, the description of a pull request, a name for a branch, a summary of a set of commits.</p></li>
       </ul>
-      <p class="note">Any service that speaks the OpenAI-compatible API works. So far it has been tried with Gemini and Claude; others are offered but not tested.</p>
+      <p class="note">Free, with your own key, or with a model on your own computer. No subscription. Any service that speaks the OpenAI-compatible API works. So far it has been tried with Gemini and Claude; others are offered but not tested.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-pink">undo</span></p>
+      <h2>Made a mistake? Undo it.</h2>
+      <p class="intro">Rebased the wrong branch? Reset too far? Discarded the wrong file? What Catree does to your branches can be undone and redone, and every discard keeps a backup. No digging through the reflog. What has already gone to a remote, a push or a merged pull request, stays there.</p>
+      <ul class="grid two">
+        <li><h3>Real git does the work.</h3><p>Catree brings its own git and runs it, instead of reimplementing git.</p></li>
+        <li><h3>AI never touches your repo.</h3><p>It only suggests; nothing is committed, sent or posted for you.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -204,6 +238,7 @@
           </ul>
         </details>
       </div>
+      <p class="fineprint windows">Not yet signed: the first time, Windows warns you. Choose More info, then Run anyway.</p>
       <p class="fineprint">macOS 13 or later, Apple Silicon · Windows x64, also as a <a href="https://github.com/vulcanshen/catree/releases/latest/download/catree-windows-x64-portable.zip">portable zip</a> · <a href="https://github.com/vulcanshen/catree/releases">All versions</a></p>
       <div class="cmds">
         <div class="brew-cmd">
