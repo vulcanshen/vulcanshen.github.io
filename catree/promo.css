@@ -159,6 +159,7 @@ h1, h2, .pitch, .intro { text-wrap: pretty; }
 .fineprint a { color: var(--subtext); }
 .fineprint a:hover { color: var(--text); }
 .fineprint { margin: 16px 0 0; font-size: 14px; color: var(--overlay); }
+.fineprint span { white-space: nowrap; } /* each point of the hero line stays whole */
 
 /* A picture of the app: no box around it, only its own edge and a shadow. */
 .shot {

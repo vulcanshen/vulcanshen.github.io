@@ -65,7 +65,7 @@
         </ul>
       </details>
     </div>
-    <p class="fineprint">免費開源 · 自帶 git · AI 只建議，不替你決定 · beta 階段</p>
+    <p class="fineprint"><span>免費開源</span> · <span>自帶 git</span> · <span>AI 只建議，不替你決定</span> · <span>beta 階段</span></p>
     <img class="shot hero-shot" src="../media/zh-Hant/across.jpg" width="2400" height="1120"
          alt="Catree 把歷史橫向攤開：左邊是分支清單，上方是貓腳印足跡，下面每個 commit 一欄，列出訊息和改到的檔案。">
   </div>
@@ -96,7 +96,7 @@
 
   <section class="alt">
     <div class="wrap">
-      <p class="kicker"><span class="ref c-sapphire">compare</span></p>
+      <p class="kicker"><span class="ref c-sapphire">diff</span></p>
       <h2>挑你要的 commit 來比，要幾個都行。</h2>
       <p class="intro">比較兩個 commit 你一定做過。挑出你在意的那幾個，不必相鄰，Catree 會把它們並排；數量不限，橫向捲動就能看完。</p>
       <ol class="steps">
@@ -110,18 +110,18 @@
         </li>
         <li>
           <img class="shot" src="../media/zh-Hant/several.jpg" width="1700" height="900" loading="lazy"
-               alt="選了三個 commit，面板上出現一個比較它們的按鈕。">
+               alt="選了三個 commit，面板上出現「Diff 這 3 個」的按鈕。">
           <div class="text">
             <h3>再多選幾個</h3>
-            <p>按一個按鈕，就把它們帶到「比較」畫面。</p>
+            <p>按一個按鈕或 Shift+D，就把它們帶到 Diff 畫面。</p>
           </div>
         </li>
         <li>
           <img class="shot" src="../media/zh-Hant/compare.jpg" width="2040" height="1000" loading="lazy"
-               alt="「比較」畫面：三個 commit 各佔一欄，列出每一個跟基準不同的檔案。">
+               alt="「commit 的 Diff」畫面：三個 commit 由舊到新各佔一欄，列出每一個跟基準不同的檔案，下面是 main.go 在各個 commit 的差異。">
           <div class="text">
             <h3>並排著看</h3>
-            <p>每一欄列出它跟基準不一樣的檔案：新增的、改過的、不見的、改了名字的。換任何一個 commit 當基準，所有內容就從它重新比一次。</p>
+            <p>commit 一律由舊到新排列，一開始以最新的那個當基準。每一欄列出它跟基準不一樣的檔案：新增的、改過的、不見的、改了名字的。點一個檔案，每個 commit 下面就會顯示它在那裡的差異；換任何一個 commit 當基準，所有內容就從它重新比一次。</p>
           </div>
         </li>
       </ol>
@@ -132,7 +132,7 @@
     <div class="wrap">
       <p class="kicker"><span class="ref c-mauve">graph</span></p>
       <h2>貓腳印或圓點，隨你選。</h2>
-      <p class="intro">看線圖的時候，心情也可以好一點。每條分支有自己的顏色。commit 是一個個貓腳印，兩條足跡會合的地方是 merge，腳印比較大。不喜歡的話，切換一個設定，同一份歷史就改用圓點和直線來畫。</p>
+      <p class="intro">看線圖的時候，心情也可以好一點。每條分支有自己的顏色。commit 是一個個貓腳印，兩條足跡會合的地方是 merge，腳印比較大。不喜歡的話，也可以改用圓點和直線來畫同一份歷史。</p>
       <div class="swap">
         <input type="radio" name="look" id="look-paws" checked>
         <input type="radio" name="look" id="look-dots">
@@ -141,9 +141,9 @@
           <label for="look-dots">圓點</label>
         </div>
         <div class="frames">
-          <img class="shot paws" src="../media/zh-Hant/graph-paws.jpg" width="2400" height="1400" loading="lazy"
+          <img class="shot paws" src="../media/zh-Hant/rows.jpg" width="2400" height="1120" loading="lazy"
                alt="用貓腳印沿著足跡畫成的線圖。">
-          <img class="shot dots" src="../media/zh-Hant/graph-dots.jpg" width="2400" height="1400" loading="lazy"
+          <img class="shot dots" src="../media/zh-Hant/dots.jpg" width="2400" height="1120" loading="lazy"
                alt="同一張線圖，改用圓點和直線來畫。">
         </div>
       </div>
