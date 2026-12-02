@@ -189,14 +189,32 @@
       <p class="kicker"><span class="ref c-pink">undo</span></p>
       <h2>Made a mistake? Undo it.</h2>
       <p class="intro">Rebased the wrong branch? Reset too far? Discarded the wrong file? What Catree does to your branches can be undone and redone, and every discard keeps a backup. No digging through the reflog. What has already gone to a remote, a push or a merged pull request, stays there.</p>
-      <figure class="undo-shot">
-        <div class="frame">
-          <img class="shot" src="media/undo-dark.jpg" width="2400" height="1400" loading="lazy"
-               alt="After a reset that went too far: main sits four commits behind origin/main, and Undo in the toolbar is ready to take it back.">
-          <span class="ring" aria-hidden="true"></span>
+      <div class="swap undo-swap">
+        <input type="radio" name="undo" id="undo-before" checked>
+        <input type="radio" name="undo" id="undo-after">
+        <div class="seg" role="presentation">
+          <label for="undo-before">Made a mistake</label>
+          <label for="undo-after">After Undo</label>
         </div>
-        <figcaption>Reset too far: main is four commits behind where it was. Undo is one click away.</figcaption>
-      </figure>
+        <div class="frames">
+          <figure class="undo-shot before">
+            <div class="frame">
+              <img class="shot" src="media/undo-dark.jpg" width="2400" height="1400" loading="lazy"
+                   alt="After a reset that went too far: main sits four commits back, behind origin/main, and Undo in the toolbar is ready to take it back.">
+              <span class="ring undo" aria-hidden="true"></span>
+            </div>
+            <figcaption>Reset too far: main went four commits back. Undo is one click away.</figcaption>
+          </figure>
+          <figure class="undo-shot after">
+            <div class="frame">
+              <img class="shot" src="media/redo-dark.jpg" width="2400" height="1400" loading="lazy"
+                   alt="After pressing Undo: main is back on its newest commit, Undo is grey, and Redo in the toolbar is ready to do the reset again.">
+              <span class="ring redo" aria-hidden="true"></span>
+            </div>
+            <figcaption>After Undo: main is back where it was. Redo does the reset again, if you meant it after all.</figcaption>
+          </figure>
+        </div>
+      </div>
       <ul class="grid two">
         <li><h3>Real git does the work.</h3><p>Catree brings its own git and runs it, instead of reimplementing git.</p></li>
         <li><h3>AI never touches your repo.</h3><p>It only suggests; nothing is committed, sent or posted for you.</p></li>

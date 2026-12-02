@@ -268,8 +268,14 @@ h3 { margin: 0 0 6px; font-size: 18px; font-weight: 650; }
 .grid p { margin: 0; color: var(--subtext); font-size: 16px; }
 .grid.two { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
 section > .wrap > .shot { margin-top: 36px; }
-/* Undo's picture: the button it is about ringed, and what happened under it. */
-.undo-shot { margin: 36px 0 0; }
+/* Undo's pictures: the mistake and what Undo made of it, the button each is about ringed. */
+.undo-swap .frames > figure { grid-area: 1 / 1; margin: 0; transition: opacity 0.25s ease; }
+#undo-before:checked ~ .frames .after,
+#undo-after:checked ~ .frames .before { opacity: 0; visibility: hidden; }
+#undo-before:checked ~ .seg label[for="undo-before"],
+#undo-after:checked ~ .seg label[for="undo-after"] { background: var(--base); color: var(--text); }
+#undo-before:focus-visible ~ .seg label[for="undo-before"],
+#undo-after:focus-visible ~ .seg label[for="undo-after"] { outline: 2px solid var(--mauve); outline-offset: 2px; }
 .undo-shot .frame { position: relative; }
 .undo-shot .shot { display: block; }
 .undo-shot .ring {
@@ -278,6 +284,7 @@ section > .wrap > .shot { margin-top: 36px; }
   box-shadow: 0 0 0 4px rgb(245 194 231 / 0.2), 0 0 26px rgb(245 194 231 / 0.55);
   animation: ring 2.4s ease-in-out infinite;
 }
+.undo-shot .ring.redo { left: 6.1%; }
 @keyframes ring { 50% { box-shadow: 0 0 0 9px rgb(245 194 231 / 0.05), 0 0 34px rgb(245 194 231 / 0.35); } }
 .undo-shot figcaption { margin: 14px 0 0; font-size: 15px; color: var(--overlay); }
 .note { margin: 32px 0 0; font-size: 15px; color: var(--overlay); max-width: 680px; }
@@ -351,6 +358,6 @@ footer a:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .frames img, .get, .kofi { transition: none; }
+  .frames img, .undo-swap .frames > figure, .get, .kofi { transition: none; }
   .undo-shot .ring { animation: none; }
 }
