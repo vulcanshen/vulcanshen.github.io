@@ -122,18 +122,18 @@ h1, h2, .pitch, .intro { text-wrap: pretty; }
   display: inline-block;
   padding: 13px 24px;
   border-radius: 12px;
-  border: 1px solid var(--surface);
-  color: var(--text);
+  border: 1px solid rgb(203 166 247 / 0.75); /* an outline in mauve: plainly a button, second to the filled one */
+  color: var(--mauve);
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
-.get:hover { border-color: var(--overlay); color: var(--text); transform: translateY(-1px); }
+.get:hover { background: rgb(203 166 247 / 0.1); border-color: var(--mauve); color: var(--mauve); transform: translateY(-1px); }
 /* The version a button gives, under its words: the button and the file
    are pinned to it, and move together when a release comes. */
 .get { text-align: center; }
-.get small { display: block; margin-top: 2px; font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; opacity: 0.72; }
+.get small { display: block; margin-top: 2px; font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; opacity: 0.85; }
 .mine.get, .mine > .get { background: var(--mauve); border-color: var(--mauve); color: var(--crust); }
 .mine.get:hover, .mine > .get:hover { background: var(--pink); border-color: var(--pink); color: var(--crust); }
 .get-more { position: relative; }
