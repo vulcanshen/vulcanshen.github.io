@@ -22,7 +22,7 @@
   </header>
 
   <h2>隱私權政策</h2>
-  <p class="meta">最後更新：2026 年 12 月 5 日</p>
+  <p class="meta">最後更新：2026 年 12 月 25 日</p>
   <p class="lead">Catree 不收集任何資料。會離開你電腦的資料，只會送到你要它連的那些服務，而且只在你用到相關功能的時候；另外，Catree 每天會向 GitHub 查一次有沒有新版（從 Microsoft Store 安裝的除外）。</p>
 
   <h3>Catree 收集哪些資料</h3>
@@ -34,7 +34,7 @@
     <li><strong>設定</strong>：存在你使用者設定檔裡的一個檔案，包含你開過的 repo 清單、視窗的大小，以及上次檢查更新查到的最新版本和查詢時間。</li>
     <li><strong>登入資料和 API key</strong>：GitHub、GitLab 帳號的 token，以及 AI 服務的 key，都存在系統的密碼管理機制裡（macOS 的鑰匙圈、Windows 的認證管理員、Linux 的 Secret Service），不是存成檔案。Catree 不會去讀你電腦上其他工具的登入資料。</li>
     <li><strong>作者頭像</strong>：找到之後存在設定旁邊的資料夾裡。</li>
-    <li><strong>Catree 對 repo 做過的操作紀錄</strong>（用來復原）：存在那個 repo 最上層名為 <code>.catree</code> 的資料夾，git 會忽略它。</li>
+    <li><strong>Catree 對 repo 做過的操作紀錄</strong>（用來復原）：存放在那個 repo 最上層、名為 <code>.catree</code> 的資料夾裡，git 會忽略這個資料夾。你在 PR 或 MR 的 review 裡加了但還沒送出的留言，也存放在這個資料夾裡，所以關掉 Catree 再打開，留言還會在。</li>
     <li><strong>出錯紀錄</strong>：git 指令、fetch 或 push 失敗，或是 GitHub、GitLab、AI 服務、檢查更新沒有回應時，Catree 會記在設定檔所在資料夾的一個檔案裡，最多保留最近 1,000 筆。寫入之前，Catree 會拿掉你的 API key、token，以及網址裡的密碼；不過紀錄裡還是可能有你的 repo 路徑、分支名稱和 remote 的網址。到偏好設定的「紀錄」分頁可以查看、匯出或清除。Catree 不會把它傳到任何地方，只有你把它匯出、再把檔案交給別人，它才會離開你的電腦。</li>
   </ul>
 
