@@ -22,7 +22,7 @@
   </header>
 
   <h2>Privacy Policy</h2>
-  <p class="meta">Last updated: December 5, 2026</p>
+  <p class="meta">Last updated: December 25, 2026</p>
   <p class="lead">Catree collects nothing. What leaves your computer goes to the services you point it at, when you use the feature that needs them. Besides that, unless you installed it from Microsoft Store, Catree asks GitHub once a day whether there is a new version.</p>
 
   <h3>What Catree collects</h3>
@@ -34,7 +34,7 @@
     <li><strong>Settings</strong>: in a file in your user profile, with the list of repositories you opened, the size of the window, and the newest version Catree last found, with when it checked.</li>
     <li><strong>Sign-ins and API keys</strong>: the tokens of your GitHub and GitLab accounts, and the keys of AI services, are kept in your system's password store (the Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux), not in a file. Catree does not read the sign-ins of other tools on your computer.</li>
     <li><strong>Author pictures</strong>: once found, they are kept in a folder beside the settings.</li>
-    <li><strong>What Catree did to a repository</strong>, so that it can be undone: in a folder named <code>.catree</code> at the top of that repository, which git ignores.</li>
+    <li><strong>What Catree did to a repository</strong>, so that it can be undone: in a folder named <code>.catree</code> at the top level of that repository. The folder is ignored by git. It also keeps the comments you have added to a review of a pull or merge request but not yet submitted, so closing Catree does not lose them.</li>
     <li><strong>Error log</strong>: when a git command, a fetch or a push fails, or GitHub, GitLab, an AI service or the check for updates does not respond, Catree writes it down in a file in the same folder as the settings, and keeps the most recent 1,000 entries. Before writing an entry, Catree removes your API keys and tokens, and any password in an address; an entry can still hold the paths of your repositories, the names of branches and the addresses of remotes. You can read the log, export it or clear it in Preferences under Log. Catree never sends it anywhere: it leaves your computer only if you export it and send the file to someone.</li>
   </ul>
 

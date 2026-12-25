@@ -55,13 +55,13 @@
     <h1>你的 git 歷史，<br><span>並排攤開。</span></h1>
     <p class="pitch">不用再一個個點開 commit。把歷史橫向攤開，每個 commit 一欄、改到的檔案列在下面；或挑出任意幾個 commit 並排比較。想要的話，還能畫成貓腳印。</p>
     <div class="platforms">
-      <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-macos-arm64.dmg">下載 macOS 版<small>v1.1.2</small></a>
+      <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-macos-arm64.dmg">下載 macOS 版<small>v1.1.3</small></a>
       <a class="get" data-os="win" href="../windows/zh-Hant/">下載 Windows 版<small>Microsoft Store · 免安裝版</small></a>
       <details class="get-more" data-os="linux">
-        <summary class="get"><span>下載 Linux 版</span><small>v1.1.2</small></summary>
+        <summary class="get"><span>下載 Linux 版</span><small>v1.1.3</small></summary>
         <ul>
-          <li><span>x64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-x64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-x64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-x64.tar.gz">.tar.gz</a></li>
-          <li><span>ARM64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-arm64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-arm64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-arm64.tar.gz">.tar.gz</a></li>
+          <li><span>x64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-x64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-x64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-x64.tar.gz">.tar.gz</a></li>
+          <li><span>ARM64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-arm64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-arm64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-arm64.tar.gz">.tar.gz</a></li>
         </ul>
       </details>
     </div>
@@ -72,6 +72,19 @@
 </header>
 
 <main>
+  <section class="alt film">
+    <div class="wrap">
+      <p class="kicker"><span class="ref c-mauve">demo</span></p>
+      <h2>花五分鐘，看它怎麼用。</h2>
+      <div class="video">
+        <a href="https://youtu.be/_NILD7voRXY" data-embed="https://www.youtube-nocookie.com/embed/_NILD7voRXY?autoplay=1&amp;rel=0&amp;hl=zh-TW&amp;cc_load_policy=1&amp;cc_lang_pref=zh-TW" data-title="Catree 示範影片" aria-label="播放示範影片（5 分鐘）">
+          <img src="../media/demo.jpg" width="1280" height="720" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+      <p class="caption">英文旁白，預設顯示中文字幕。按下播放才會從 YouTube 載入影片。</p>
+    </div>
+  </section>
   <section>
     <div class="wrap">
       <p class="kicker"><span class="ref c-peach">sideways</span></p>
@@ -173,12 +186,12 @@
       <p class="kicker"><span class="ref c-sapphire ai">AI</span></p>
       <h2>AI 幫你做，不幫你決定。</h2>
       <p class="intro">AI 的回答會隨你選的模型、你寫的 instructions 而不同；在 Catree 裡，每個人選的都不一樣。所以 Catree 畫出清楚的界線：AI 負責起草，決定由你。它在你打開之前都是關閉的，每個按鈕按下前都會告訴你要送出什麼，也不會替你 commit、送出或發布任何東西。</p>
-      <img class="shot" src="../media/zh-Hant/ai-split-dark.jpg" width="2400" height="1400" loading="lazy"
-           alt="一個對話框：AI 建議把一整天的修改拆成兩個 commit，每個都有可以修改的訊息，另外有一個檔案沒被放進任何一個。">
+      <img class="shot" src="../media/zh-Hant/ai-conflict-dark.jpg" width="2400" height="1400" loading="lazy"
+           alt="main.go 的一處合併衝突，兩邊的寫法左右並排；下面是 AI 建議的合併結果和理由，旁邊有「採用」和「不要」兩個按鈕。">
       <ul class="grid">
-        <li><h3>把一整天的修改拆開</h3><p>它會建議怎麼拆成幾個 commit，每個都附上訊息。訊息可以改，也可以把某個檔案留在外面。</p></li>
+        <li><h3>衝突不知道怎麼解</h3><p>它會建議怎麼把兩邊合起來。可以用了再改，也可以不理它。</p></li>
         <li><h3>先幫你把 PR 看過一遍</h3><p>照你寫的 review 原則來看。找到的問題會變成草稿留言，要送出哪幾則由你決定。</p></li>
-        <li><h3>需要文字的時候</h3><p>commit 訊息、PR 的說明、分支的名字、一批 commit 的摘要。</p></li>
+        <li><h3>需要文字的時候</h3><p>commit 訊息、PR 的說明、分支或 stash 的名字、一批 commit 的摘要。</p></li>
       </ul>
       <p class="note">免費，用你自己的 key，或跑在你電腦上的模型，不必另外訂閱。只要是相容 OpenAI 格式的服務都能用。目前實際測試過的是 Gemini 和 Claude，其他服務可以選，但還沒有測試過。</p>
     </div>
@@ -254,13 +267,13 @@
       <h2>Catree</h2>
       <p class="intro">macOS 上每天都在用，Windows 和 Linux 還比較新。<br><a href="https://github.com/vulcanshen/catree/issues">哪裡壞了請告訴我</a>。</p>
       <div class="platforms">
-        <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-macos-arm64.dmg">下載 macOS 版<small>v1.1.2</small></a>
+        <a class="get" data-os="mac" href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-macos-arm64.dmg">下載 macOS 版<small>v1.1.3</small></a>
         <a class="get" data-os="win" href="../windows/zh-Hant/">下載 Windows 版<small>Microsoft Store · 免安裝版</small></a>
         <details class="get-more" data-os="linux">
-          <summary class="get"><span>下載 Linux 版</span><small>v1.1.2</small></summary>
+          <summary class="get"><span>下載 Linux 版</span><small>v1.1.3</small></summary>
           <ul>
-            <li><span>x64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-x64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-x64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-x64.tar.gz">.tar.gz</a></li>
-            <li><span>ARM64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-arm64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-arm64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.2/catree-linux-arm64.tar.gz">.tar.gz</a></li>
+            <li><span>x64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-x64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-x64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-x64.tar.gz">.tar.gz</a></li>
+            <li><span>ARM64</span><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-arm64.deb">.deb</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-arm64.rpm">.rpm</a><a href="https://github.com/vulcanshen/catree/releases/download/v1.1.3/catree-linux-arm64.tar.gz">.tar.gz</a></li>
           </ul>
         </details>
       </div>
