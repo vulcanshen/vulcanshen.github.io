@@ -14,8 +14,10 @@ App Store Connect 的「行銷網址」、「支援網址」與「隱私權政�
 ## 結構
 
 ```
-index.html            首頁：只有深色。Apple apps、Desktop apps（跨平台的桌面 app）、瀏覽器擴充功能、開發者工具各作品一段跨版的展示；Terminal apps 是一個有分頁的終端機視窗；最上面的 hero 是線框火山，不放任何 app，新增 app 不用改它
-home.css              首頁的樣式
+index.html            首頁：只有深色。最上面是簡短的開場，不放任何 app，新增 app 不用改它；下面是作品區，每個作品一格、一樣大，可以按平台篩選（手機上篩選收在選單按鈕裡）
+home.css              首頁與 terminu 家族頁的樣式
+terminu/              terminu 家族頁：每個終端機 app 一個分頁的 demo，以及自己做一個 terminu app 的流程；og.jpg 是它的分享圖
+tools/iso.py          畫網站上的 2.5D 圖，直接換掉頁面裡的舊圖（首頁的 terminu 與 Vorge、家族頁的 terminu）
 favicon.svg           網站的 icon，首頁頂部列也用它；favicon.ico、apple-touch-icon.png 是從它轉出來的 PNG 版本
 og.jpg                首頁分享到社群時的預覽圖（1200×630），刻意不放任何 app，新增 app 不用改它
 robots.txt            讓搜尋引擎跳過 template/，並指向 sitemap.xml
@@ -38,24 +40,27 @@ media/                首頁上其他作品的圖（作品沒有能直接連的�
 1. **支援頁與隱私權政策**：把 `template/support/`、`template/privacy/`（連同裡面的 `zh-Hant/`）複製成 `<app>/support/`、`<app>/privacy/`，把 `{{…}}` 換掉、照註解填內容，最後刪掉註解。這兩頁每個 app 都長一樣，只換內容，不改版面與樣式。
 2. **推廣頁**：`<app>/index.html` 依該 app 的特性與受眾自己設計，版面、文案、樣式、中英文怎麼分都由各 app 決定，不跟其他 app 統一。樣式放在該 app 的資料夾裡（例如 `alphade/promo.css`），不要加進共用的 `style.css`。
 3. **icon**：放 `<app>/icon.png`，有深色版就再放 `icon-dark.png`。
-4. **首頁與上面的表格**：各加一行，在該 app 的分支加；表頭在 main。首頁的 Apple apps 那一區（跨平台的桌面 app 放 Desktop apps），照現有的 `<article class="spread">` 複製一段，左右跟上一段相反（加或拿掉 `flip`）：
-   - `style="--brand: R, G, B"` 設 app 的主色（逗號分隔的 RGB），按鈕、光暈、背景的空心大字都用它。
-   - `.ghost` 是背景的空心大字，寫 app 名稱。
-   - 名稱上方的 `.overline` 寫平台（例如 `Mac`、`iPhone · iPad`），`h3` 放 icon 與名稱、連到推廣頁；中文簡介整句連到中文推廣頁（沒有另外做中文頁的話連到同一頁）。
-   - 按鈕是下載或商店（`.btn`）加上 `Learn more`（`.more`，連到推廣頁）；下面一排連到支援頁與隱私權政策（英文連英文頁，中文連 `zh-Hant/`）。
-   - 右側或左側的 `.spread-visual` 放 app 本身的畫面：Mac 與桌面 app 用推廣頁的錄影（`<video data-play …>`，會在捲到時才播放），還沒有錄影時先放一張截圖（`<img>`，寫寬高與 `loading="lazy"`）；iPhone app 用兩張截圖。
+4. **首頁與上面的表格**：各加一行，在該 app 的分支加；表頭在 main。首頁的作品區照現有的 `<article class="work reveal">` 複製一格。每個作品一樣大，新的通常放前面：
+   - `data-tags` 寫這個作品會出現在哪些篩選，用空格分開，一定要有 `all`。現有的篩選是 `macos`、`windows`、`linux`、`iphone`、`browser`、`terminal`、`claude`；要新的篩選時，在 `.filters` 裡加一個 `<button data-filter="…">`。
+   - `style="--brand: R, G, B"` 設 app 的主色（逗號分隔的 RGB），畫面後面的光暈與名稱上方的小字用它。
+   - `.work-visual` 放 app 本身的畫面：Mac 與桌面 app 用推廣頁的錄影（`<video data-play …>`，捲到時才播放），還沒有錄影時先放一張截圖（`<img>`，寫寬高與 `loading="lazy"`）；iPhone app 用兩張截圖（`.phones`）。畫面看不出作品在做什麼、關係比畫面重要的作品，可以改畫 2.5D 圖（`tools/iso.py`）。
+   - 名稱上方的 `.overline` 寫平台（例如 `Mac`、`iPhone · iPad`），`h3` 放 icon 與名稱、連到推廣頁，`.pitch` 寫一句英文介紹；中文那句整句連到中文推廣頁（沒有另外做中文頁的話連到同一頁）。
+   - 下載按鈕、支援頁與隱私權政策不放首頁，放在推廣頁上。
 5. **搜尋引擎**：每一頁的 `<title>` 下一行放 `<link rel="canonical" href="https://vulcanshen.github.io/<這一頁的路徑>/">`（範本裡已經有，換掉 `{{app}}` 就好），並把每一頁的網址加進 `sitemap.xml`，`lastmod` 寫最後修改的日期。推廣頁另外要有 `<meta name="description">` 和 Open Graph 分享圖。
 
 ## 首頁上的其他作品
 
 首頁是挑選過的作品入口，不是每個 repo 都放。
 
-- 瀏覽器擴充功能、開發者工具與 Terminal apps 不在這個網站做頁面：名稱連到作品自己的頁面（有的話）或 GitHub repo，中文簡介連到中文的頁面或 README。這類作品直接在 main 加，不用開分支。
-- 瀏覽器擴充功能與開發者工具跟 Apple apps 一樣用一段 `spread`。
-- Terminal apps 在終端機視窗裡一個 app 一個分頁：照現有的 `<section class="term-app">` 複製一段，分頁由 script 自動產生。`.demo` 的圖直接連到該 repo 的 demo GIF（`https://raw.githubusercontent.com/vulcanshen/<repo>/HEAD/docs/….gif`，寫上 GIF 的寬高、`loading="lazy"`），所以 repo 換了 demo，首頁跟著換；只有打開的分頁會下載。
-- Build your own 那條流程線上是不是 app 的作品（設計原則、函式庫、plugin），不放 icon。
+- 瀏覽器擴充功能與開發者工具不在這個網站做頁面：名稱連到作品自己的頁面（有的話）或 GitHub repo，中文那句連到中文的頁面或 README。這類作品直接在 main 加，不用開分支，格子的寫法同上。
+- Terminal apps 是 terminu 家族。首頁只放一格 terminu，連到 `terminu/` 家族頁；點 Terminal 篩選時，這一格會換成每個 app 各一格。加一個 terminal app 要改三個地方：
+  1. `terminu/index.html`：在終端機視窗裡照現有的 `<section class="term-app">` 複製一段，一個 app 一個分頁，分頁由 script 自動產生。`.overline` 寫它支援的系統。`.demo` 的圖直接連到該 repo 的 demo GIF（`https://raw.githubusercontent.com/vulcanshen/<repo>/HEAD/docs/….gif`，寫上 GIF 的寬高、`loading="lazy"`），所以 repo 換了 demo，這裡跟著換；只有打開的分頁會下載。
+  2. `index.html`：在 terminu 那格後面照現有的 `<article class="work member">` 複製一格。這種格子平常隱藏，點 Terminal（或它支援、但不是每個 app 都支援的系統）才出現。
+  3. 在網站根目錄跑 `python3 tools/iso.py`，重畫首頁與家族頁上那張 2.5D 圖（app 清單從 `terminu/index.html` 讀）。
+- terminal app 的系統篩選：每個 app 都支援的系統標在 terminu 那格（現在是 `macos linux`），只有部分 app 支援的系統標在支援的 app 的格子上（現在是 `windows`）。新加的 app 少了某個系統時，要把那個系統從 terminu 那格拿掉，改標在支援它的每個 app 上。
+- 家族頁上 Build your own 那條流程線上是不是 app 的作品（設計原則、函式庫、plugin），不放 icon。
 - icon 從作品的 repo 複製一份到 `icons/<名稱>.svg`；作品沒有 icon 的話就不放圖。
-- 開了 GitHub Pages 的 repo 會佔用 `/<repo 名稱>/`（目前有 `yi-translate`、`bytedongle`、`traice`），這個網站的資料夾不要跟它們同名；首頁連到這類頁面時寫完整網址，本機預覽才連得到。
+- 開了 GitHub Pages 的 repo 會佔用 `/<repo 名稱>/`（目前有 `yi-translate`、`bytedongle`、`traice`），這個網站的資料夾不要跟它們同名；反過來，這個網站用了 `terminu/`，terminu 的 repo 不要開 GitHub Pages；首頁連到這類頁面時寫完整網址，本機預覽才連得到。
 
 ## 支援頁與隱私權政策的規則
 

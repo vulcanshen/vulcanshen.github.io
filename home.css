@@ -173,6 +173,40 @@ a {
 }
 
 
+/* A family page's opening: the words on the left, the family's picture on the right. */
+.family-hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.family-hero h1 {
+  font-size: clamp(3rem, 7.4vw, 5.4rem);
+}
+
+.family-hero .callout {
+  margin: 24px 0 0;
+}
+
+.family-picture .iso {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* On the family page the terminal follows its section title directly. */
+.section-head + .term {
+  margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .family-hero .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
 /* Sections: a number, the title, and a hairline running to the edge. */
 .section {
   padding: 120px 0 0;
@@ -875,6 +909,13 @@ kbd {
   margin-bottom: 20px;
   border-radius: 14px;
   box-shadow: 0 0 0 1px #262a31, 0 20px 50px -15px rgba(32, 80, 144, 0.9);
+}
+
+.about .overline {
+  margin: 0 0 8px;
+  color: #8e959f;
+  font: 600 0.72rem var(--mono);
+  letter-spacing: 0.14em;
 }
 
 .about h3 {
