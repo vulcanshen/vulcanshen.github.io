@@ -1,8 +1,7 @@
-/* Home page only; support pages and privacy policies use style.css.
-   Dark only, over a fine grid under a cold blue light. No boxes for the work: each app gets
-   a spread, its name huge and hollow behind, the app itself tipped towards the reader and
-   running off the edge, its colour as light on the grid. The terminal apps are shown as a
-   TUI, the way they work. */
+/* The home page and the terminu family page; support pages and privacy policies use style.css.
+   Dark only, over a fine grid under a cold blue light. Every work gets a tile of the same size,
+   without a box: its own screen, or a 2.5D drawing where that says more, its colour as light
+   behind. The family page gives each terminal app the same tile. */
 :root {
   color-scheme: dark;
   --bg: #05060a;
@@ -57,7 +56,7 @@ a {
   padding: 0 24px;
 }
 
-/* Backdrop: the light, the grid, and a scan line drifting down. */
+/* Backdrop: the light and the grid. */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -81,21 +80,6 @@ a {
   background-position: center top;
   -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 25%, transparent 85%);
   mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 25%, transparent 85%);
-}
-
-.backdrop::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -240px;
-  height: 220px;
-  background: linear-gradient(to bottom, transparent, rgba(122, 168, 255, 0.07) 70%, rgba(122, 168, 255, 0.16) 99%, transparent);
-  animation: scan 11s linear infinite;
-}
-
-@keyframes scan {
-  to { transform: translateY(calc(100vh + 480px)); }
 }
 
 /* Top bar */
@@ -143,44 +127,15 @@ a {
   color: var(--fg);
 }
 
-/* Hero */
+/* Hero: short, so the works show on the first screen. */
 .hero {
-  padding: 112px 0 0;
-  overflow-x: clip;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 28px;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--muted);
-  font: 500 0.8rem var(--mono);
-  letter-spacing: 0.06em;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% { opacity: 0.35; }
+  padding: 120px 0 8px;
 }
 
 .hero h1 {
   margin: 0;
-  font: 800 clamp(3rem, 8.4vw, 6.4rem)/1.02 var(--display);
-  letter-spacing: -0.045em;
+  font: 800 clamp(2.3rem, 5.2vw, 3.9rem)/1.06 var(--display);
+  letter-spacing: -0.04em;
   background: linear-gradient(180deg, #ffffff 35%, #8e98ad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -188,99 +143,47 @@ a {
 }
 
 .tagline {
-  margin: 24px 0 0;
-  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  margin: 16px 0 0;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
 
 .lead {
-  margin: 14px 0;
+  margin: 10px 0 0;
   max-width: 40rem;
   color: var(--muted);
-  font-size: 1.08rem;
+  font-size: 1.02rem;
 }
 
-/* The words on the left, the site's volcano on the right as a wireframe. No apps in the hero,
-   so adding one never changes it. */
-.hero .container {
+/* A family page's opening: the words on the left, the family's picture on the right. */
+.family-hero .container {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 400px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
   gap: 48px;
 }
 
-/* In the icon's colours: violet at the foot, red under the crater, lava and embers in gold. */
-.volcano {
+.family-hero h1 {
+  font-size: clamp(3rem, 7.4vw, 5.4rem);
+}
+
+.family-hero .callout {
+  margin: 24px 0 0;
+}
+
+.family-picture .iso {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
 }
 
-.volcano .ribs {
-  fill: none;
-  stroke: url(#v-slope);
-  stroke-opacity: 0.22;
+@media (max-width: 760px) {
+  .family-hero .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
 }
-
-.volcano .rings ellipse {
-  fill: none;
-  stroke: url(#v-slope);
-  stroke-width: 1.1;
-}
-
-/* One beat every 3 s: light runs up all the ribs together, reaches the crater at 70%, and
-   the lava flares and throws up its embers (each ember's delay puts its launch there). */
-.volcano .flow path {
-  fill: none;
-  stroke: url(#v-rise);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 14 200;
-  stroke-dashoffset: 14;
-  animation: rib-rise 3s cubic-bezier(0.55, 0, 0.9, 0.6) infinite;
-}
-
-.volcano .flow {
-  filter: drop-shadow(0 0 3px rgba(255, 190, 140, 0.7));
-}
-
-@keyframes rib-rise {
-  0% { stroke-dashoffset: 14; }
-  70%, 100% { stroke-dashoffset: -100; }
-}
-
-.volcano .lava {
-  filter: blur(6px);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lava-flare 3s ease-out infinite;
-}
-
-@keyframes lava-flare {
-  0%, 62% { opacity: 0.7; transform: scale(1); }
-  74% { opacity: 1; transform: scale(1.3); }
-  100% { opacity: 0.7; transform: scale(1); }
-}
-
-.volcano .rim {
-  fill: none;
-  stroke: #f2b753;
-  stroke-width: 1.4;
-}
-
-.volcano .embers circle {
-  animation: ember-rise 3s linear infinite;
-  filter: drop-shadow(0 0 4px #e8710a);
-}
-
-@keyframes ember-rise {
-  0% { transform: translateY(40px); opacity: 0; }
-  20% { opacity: 1; }
-  100% { transform: translateY(-90px); opacity: 0; }
-}
-
 
 /* Sections: a number, the title, and a hairline running to the edge. */
 .section {
@@ -325,69 +228,6 @@ a {
   font-size: 1.05rem;
 }
 
-/* A spread per app. */
-.spread {
-  --brand: 255, 255, 255;
-  position: relative;
-  padding: 72px 0;
-  overflow-x: clip;
-}
-
-/* The app's colour, as light falling on the grid behind its picture. */
-.spread::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  right: -10%;
-  width: 75%;
-  background: radial-gradient(closest-side, rgba(var(--brand), 0.2), transparent);
-  pointer-events: none;
-}
-
-.spread.flip::before {
-  right: auto;
-  left: -10%;
-}
-
-.spread-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: 56px;
-}
-
-.flip .spread-grid {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-}
-
-.flip .spread-text {
-  order: 2;
-}
-
-/* The name, huge and hollow, behind everything. */
-.ghost {
-  position: absolute;
-  z-index: -1;
-  top: -0.3em;
-  left: 0;
-  margin: 0;
-  color: transparent;
-  font: 800 clamp(5rem, 15vw, 13.5rem)/1 var(--display);
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  -webkit-text-stroke: 1px rgba(var(--brand), 0.22);
-  pointer-events: none;
-  user-select: none;
-}
-
-.flip .ghost {
-  left: auto;
-  right: 0;
-}
-
 .overline {
   margin: 0 0 14px;
   color: rgba(var(--brand), 0.9);
@@ -396,229 +236,10 @@ a {
   text-transform: uppercase;
 }
 
-.spread h3 {
-  margin: 0;
-  font: 800 clamp(2.2rem, 4vw, 3.2rem)/1.05 var(--display);
-  letter-spacing: -0.035em;
-}
-
-.spread h3 a {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  color: var(--fg);
-  text-decoration: none;
-}
-
-.spread h3 img {
-  width: 56px;
-  height: 56px;
-  border-radius: 13px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 30px -8px rgba(var(--brand), 0.5);
-}
-
-.spread h3 img.ios {
-  border-radius: 22.37%;
-}
-
 .pitch {
   margin: 22px 0 0;
   font-size: 1.22rem;
   line-height: 1.45;
-}
-
-.spread .zh {
-  margin: 8px 0 0;
-  color: var(--muted);
-}
-
-.spread .zh a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.spread .zh a:hover {
-  text-decoration: underline;
-}
-
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 22px;
-  margin-top: 30px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 11px 26px;
-  border-radius: 999px;
-  background: rgb(var(--brand));
-  color: #05060a;
-  font-weight: 650;
-  text-decoration: none;
-  transition: box-shadow 0.3s, filter 0.2s;
-}
-
-.btn:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 0 30px -4px rgba(var(--brand), 0.8);
-}
-
-/* Learn more: a glass pill in the app's colour, its arrow turning to point the way. */
-.more {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 6px 6px 6px 22px;
-  overflow: hidden;
-  border: 1px solid rgba(var(--brand), 0.35);
-  border-radius: 999px;
-  background: rgba(var(--brand), 0.07);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: var(--fg);
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
-}
-
-/* A sheen that sweeps across on hover. */
-.more::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
-  transform: translateX(-100%);
-  transition: transform 0.7s ease;
-}
-
-.more-icon {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(var(--brand), 0.2);
-  color: rgb(var(--brand));
-  transform: rotate(-45deg);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s, color 0.3s;
-}
-
-.more-icon svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.more:hover {
-  border-color: rgba(var(--brand), 0.85);
-  background: rgba(var(--brand), 0.13);
-  box-shadow: 0 0 34px -8px rgba(var(--brand), 0.75);
-}
-
-.more:hover::after {
-  transform: translateX(100%);
-}
-
-.more:hover .more-icon {
-  background: rgb(var(--brand));
-  color: #05060a;
-  transform: none;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 22px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 0.88rem;
-}
-
-.links a {
-  color: var(--faint);
-  text-decoration: none;
-}
-
-.links a:hover {
-  color: var(--fg);
-  text-decoration: underline;
-}
-
-/* The app itself, tipped towards the reader and running past the column. */
-.spread-visual {
-  display: block;
-  width: calc(100% + 6vw);
-  transform: perspective(1600px) rotateY(-16deg) rotateX(4deg);
-  transform-origin: 0 50%;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.flip .spread-visual {
-  margin-left: -6vw;
-  transform: perspective(1600px) rotateY(16deg) rotateX(4deg);
-  transform-origin: 100% 50%;
-}
-
-.spread-visual:hover {
-  transform: perspective(1600px) rotateY(-6deg) rotateX(2deg);
-}
-
-.flip .spread-visual:hover {
-  transform: perspective(1600px) rotateY(6deg) rotateX(2deg);
-}
-
-.spread-visual.screen video,
-.spread-visual.screen img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  background: #000;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 80px -20px rgba(var(--brand), 0.55);
-}
-
-/* Two phones, the second one a step behind. */
-.spread-visual.phones {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  height: 470px;
-}
-
-.spread-visual.phones img {
-  width: 210px;
-  height: auto;
-  align-self: flex-start;
-  border: 5px solid #0b0b0d;
-  border-radius: 34px;
-  box-shadow: 0 40px 80px -25px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 70px -20px rgba(var(--brand), 0.6);
-}
-
-.spread-visual.phones img:first-child {
-  position: relative;
-  z-index: 1;
-}
-
-.spread-visual.phones img + img {
-  margin: 56px 0 0 -40px;
-}
-
-/* Yi: a page with each line followed by its translation. */
-.spread-visual.page {
-  overflow: hidden;
-  border-radius: 14px;
-  background: #fbf8f1;
-  color: #1d2733;
-  text-decoration: none;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 80px -20px rgba(var(--brand), 0.55);
 }
 
 .page-bar {
@@ -628,8 +249,7 @@ a {
   background: #ece6d8;
 }
 
-.page-bar i,
-.dots i {
+.page-bar i {
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -691,260 +311,11 @@ kbd {
   white-space: nowrap;
 }
 
-.term {
-  overflow: hidden;
-  border: 1px solid #23272e;
-  border-radius: 16px;
-  background: rgba(7, 8, 11, 0.94);
-  box-shadow: 0 60px 120px -60px rgba(32, 80, 144, 0.9);
-}
-
-/* The window's top: its three dots, then a tab per app (added by the script). */
-.term-top {
-  display: flex;
-  align-items: flex-end;
-  gap: 18px;
-  padding: 0 0 0 18px;
-  border-bottom: 1px solid #1c1f25;
-  background: #0f1116;
-}
-
-.dots {
-  display: flex;
-  gap: 7px;
-  padding: 16px 0;
-}
-
-.dots i {
-  background: #2c3038;
-}
-
-.term-tabs {
-  position: relative;
-  display: flex;
-  flex: 1;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
-}
-
-.term-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.term-tabs button {
-  position: relative;
-  flex: none;
-  margin: 8px 0 0;
-  padding: 9px 20px 11px;
-  border: 1px solid transparent;
-  border-bottom: 0;
-  border-radius: 10px 10px 0 0;
-  background: none;
-  color: #7d838d;
-  font: 600 0.9rem var(--mono);
-  cursor: pointer;
-  transition: color 0.2s, background-color 0.2s;
-}
-
-.term-tabs button:hover {
-  color: #d9dce1;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.term-tabs button[aria-selected="true"] {
-  border-color: #23272e;
-  background: rgba(7, 8, 11, 1);
-  color: var(--terminu-gold);
-}
-
-/* The open tab joins the screen below it, with a gold line on top. */
-.term-tabs button[aria-selected="true"]::before {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  top: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--terminu-gold);
-  box-shadow: 0 0 12px rgba(242, 183, 83, 0.8);
-}
-
-.term-tabs button[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: rgba(7, 8, 11, 1);
-}
-
-.term-tabs button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -4px;
-}
-
-.term-screen {
-  padding: 30px 40px 40px;
-  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.016) 0 1px, transparent 1px 3px);
-  font-family: var(--mono);
-}
-
-.term.live .term-screen {
-  min-height: 400px;
-}
-
-.term-app[hidden] {
-  display: none;
-}
-
-.term-app + .term-app {
-  margin-top: 36px;
-}
-
-.prompt {
-  margin: 0 0 24px;
-  color: #d9dce1;
-  font-size: 0.95rem;
-}
-
-.prompt .cwd {
-  color: #5b84c4;
-}
-
-.prompt .sigil {
-  color: var(--terminu-gold);
-}
-
-/* A block cursor while the command is typed. */
-.term.live .prompt::after {
-  content: "";
-  display: inline-block;
-  width: 0.55em;
-  height: 1.15em;
-  margin-left: 3px;
-  vertical-align: -0.2em;
-  background: var(--terminu-gold);
-  animation: blink 1s steps(1) infinite;
-}
-
-.term.live .printed .prompt::after {
-  display: none;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-/* The demo runs on the left, what the app is sits on the right. */
-.out {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 36px;
-}
-
-/* Demos differ in shape, so they sit in one frame and keep the window from jumping. */
-.demo {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #0e1118;
-  box-shadow: 0 0 0 1px #262a31, 0 30px 70px -30px rgba(32, 80, 144, 0.9);
-}
-
-.demo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* With the script, the app comes up once its name is typed. */
-.term.live .out {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.term.live .printed .out {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.about img {
-  display: block;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 20px;
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px #262a31, 0 20px 50px -15px rgba(32, 80, 144, 0.9);
-}
-
-.about h3 {
-  margin: 0 0 12px;
-  color: var(--terminu-gold);
-  font: 700 1.7rem/1.1 var(--mono);
-  letter-spacing: -0.01em;
-  text-shadow: 0 0 24px rgba(242, 183, 83, 0.35);
-}
-
-.about p {
-  margin: 0;
-  color: #c9cdd4;
-  font: 1rem/1.6 var(--sans);
-}
-
-.about .zh {
-  margin-top: 10px;
-  color: #8e959f;
-  font-size: 0.93rem;
-}
-
-.refs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin-top: 26px !important;
-  padding-top: 18px;
-  border-top: 1px dashed #262a31;
-  font: 0.88rem var(--mono) !important;
-}
-
-.refs a {
-  color: #7aa2e0;
-  text-decoration: none;
-}
-
-.refs a::after {
-  content: " ↗";
-}
-
-.refs a:hover {
-  color: var(--terminu-gold);
-  text-decoration: underline;
-}
-
 /* Build your own: not apps, so no icon. An orbit: six stops round a thin glowing ring, a
    comet running clockwise and lighting each stop as it passes, a HUD scale round the outside.
    A numbered legend beside it, each project's name in a terminal font on the terminu blue. */
 .build {
   margin-top: 104px;
-}
-
-.build-head h3 {
-  margin: 0;
-  font: 800 clamp(1.8rem, 3.4vw, 2.4rem)/1.15 var(--display);
-  letter-spacing: -0.03em;
-}
-
-.build-head p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 1.05rem;
 }
 
 .loop {
@@ -1232,39 +603,6 @@ kbd {
 }
 
 @media (max-width: 900px) {
-  .spread-grid,
-  .flip .spread-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
-
-  .flip .spread-text {
-    order: 0;
-  }
-
-  .spread-visual,
-  .flip .spread-visual,
-  .spread-visual:hover,
-  .flip .spread-visual:hover {
-    width: 100%;
-    margin-left: 0;
-    transform: perspective(1600px) rotateX(6deg);
-    transform-origin: 50% 100%;
-  }
-
-  .spread::before,
-  .spread.flip::before {
-    left: 0;
-    right: 0;
-    top: 40%;
-    width: auto;
-  }
-
-  .out {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-  }
-
   .loop {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -1287,72 +625,20 @@ kbd {
   }
 
   .hero {
-    padding-top: 72px;
-  }
-
-  .hero .container {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    text-align: center;
-  }
-
-  .hero .lead {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .volcano {
-    width: min(300px, 80%);
-    margin: 0 auto;
+    padding-top: 92px;
   }
 
   .section {
     padding-top: 88px;
   }
 
-  .spread {
-    padding: 56px 0;
-  }
-
-  .ghost {
-    top: -0.3em;
-    font-size: 22vw;
-  }
-
-  .spread h3 img {
-    width: 48px;
-    height: 48px;
-  }
-
   .pitch {
     font-size: 1.1rem;
-  }
-
-  .spread-visual.phones {
-    height: 360px;
-  }
-
-  .spread-visual.phones img {
-    width: 160px;
-    border-radius: 26px;
   }
 
   .page-body {
     padding: 22px;
     font-size: 1rem;
-  }
-
-  .term-screen {
-    padding: 24px 20px 30px;
-  }
-
-  .about img {
-    width: 56px;
-    height: 56px;
-  }
-
-  .about h3 {
-    font-size: 1.4rem;
   }
 }
 
@@ -1372,33 +658,10 @@ kbd {
     scroll-behavior: auto;
   }
 
-  .backdrop::after,
-  .eyebrow::before,
   .orbit-svg .comet,
   .orbit-svg .stop-dot,
-  .orbit-svg .branch,
-  .volcano .flow path,
-  .volcano .lava,
-  .volcano .embers circle,
-  .term.live .prompt::after {
+  .orbit-svg .branch {
     animation: none !important;
-  }
-
-  .more::after {
-    display: none;
-  }
-
-  .term.live .printed .out {
-    transition: none;
-  }
-
-  /* A GIF can't be paused, so with Reduce Motion on the demos stay out. */
-  .demo {
-    display: none;
-  }
-
-  .out {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .js .reveal {
@@ -1406,8 +669,308 @@ kbd {
     transform: none;
     transition: none;
   }
+}
 
-  .spread-visual {
+/* Works: every work one tile of the same size, so a new one never means a new layout. */
+.works {
+  padding: 40px 0 120px;
+}
+
+.works-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-bottom: 56px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.works-head h2 {
+  margin: 0;
+  font: 800 clamp(2rem, 4.4vw, 3rem)/1.1 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.works-head h2 span {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Filters: words in the mono of the labels; the one in use lit, with a line under it. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.filters button {
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 500 0.76rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.filters button:hover {
+  color: var(--fg);
+}
+
+.filters button[aria-pressed="true"] {
+  border-bottom-color: currentColor;
+  color: var(--fg);
+}
+
+/* The menu button, for phones only. */
+.filter-toggle {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 500 0.76rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.burger {
+  width: 16px;
+  height: 2px;
+  margin: 5px 0;
+  background: currentColor;
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+}
+
+.open .burger {
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+}
+
+.open .burger::before,
+.open .burger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.open .burger::after {
+  transform: rotate(-45deg);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 72px 44px;
+}
+
+.work[hidden] {
+  display: none;
+}
+
+/* The picture: the work's own screen, or a drawing where that says more; its colour as light behind. */
+.work-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 11;
+  margin-bottom: 26px;
+  text-decoration: none;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.work-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -8%;
+  background: radial-gradient(closest-side, rgba(var(--brand), 0.2), transparent);
+  pointer-events: none;
+}
+
+.work:hover .work-visual {
+  transform: translateY(-6px);
+}
+
+/* Keep each picture its own shape: a drawing stretched to the tile would show what lies outside its frame. */
+.work-visual > video,
+.work-visual > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.work-visual.screen video,
+.work-visual.screen img {
+  width: 100%;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 60px -20px rgba(var(--brand), 0.55);
+}
+
+.work-visual .iso {
+  width: 100%;
+  height: 100%;
+}
+
+.work-visual.phones {
+  gap: 0;
+}
+
+.work-visual.phones img {
+  width: auto;
+  height: 86%;
+  align-self: flex-start;
+  border: 4px solid #0b0b0d;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 50px -20px rgba(var(--brand), 0.6);
+}
+
+.work-visual.phones img + img {
+  align-self: flex-end;
+  margin-left: -7%;
+}
+
+.work-visual.page {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fbf8f1;
+  color: #1d2733;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(var(--brand), 0.55);
+}
+
+.work .page-body {
+  padding: 18px 20px 20px;
+  font-size: 0.86rem;
+}
+
+.work .page-body .tr {
+  margin: 4px 0 12px;
+  font-size: 0.8rem;
+}
+
+.work .overline {
+  margin-bottom: 10px;
+}
+
+.work h3 {
+  margin: 0;
+  font: 800 1.6rem/1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.work h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.work h3 img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 20px -8px rgba(var(--brand), 0.5);
+}
+
+.work h3 img.ios {
+  border-radius: 22.37%;
+}
+
+.work .pitch {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.work .zh {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.work .zh a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.work .zh a:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 1000px) {
+  .works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones: the filters, one under another, open from the menu button. */
+@media (max-width: 760px) {
+  .js .filter-toggle {
+    display: inline-flex;
+  }
+
+  .js .filters {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+  }
+
+  .js .works-head.open .filters {
+    display: flex;
+  }
+
+  .js .filters button {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: left;
+  }
+
+  .js .filters button[aria-pressed="true"] {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+    font-weight: 700;
+  }
+
+  .js .filters button[aria-pressed="true"]::before {
+    content: "› ";
+  }
+}
+
+@media (max-width: 620px) {
+  .works-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .works-head {
+    margin-bottom: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-visual {
     transition: none;
   }
 }

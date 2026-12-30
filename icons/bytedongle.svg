@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A B and a D, back to back and joined in the middle: two networks and the link between them. For small sizes, without the bits of logo.svg. -->
+<defs>
+<mask id="line" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<g fill="none" stroke-linejoin="round">
+<path d="M65.8 28H93A18 18 0 0 1 93 64H74.3M93 64A18 18 0 0 1 93 100H74.3V40.1" transform="rotate(180 64 64)" stroke="#fff" stroke-width="17"/>
+<path d="M65.8 28H84A27 27 0 0 1 111 55V73A27 27 0 0 1 84 100H74.3V40.1" transform="rotate(0 64 64)" stroke="#fff" stroke-width="17"/>
+<path d="M50 64H78" stroke="#fff" stroke-width="17"/>
+<path d="M70.8 28H93A18 18 0 0 1 93 64H74.3M93 64A18 18 0 0 1 93 100H74.3V45.1" transform="rotate(180 64 64)" stroke="#000" stroke-width="7"/>
+<path d="M70.8 28H84A27 27 0 0 1 111 55V73A27 27 0 0 1 84 100H74.3V45.1" transform="rotate(0 64 64)" stroke="#000" stroke-width="7"/>
+<path d="M50 64H78" stroke="#000" stroke-width="7"/>
+</g>
+</mask>
+<mask id="core" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<g fill="none" stroke-linejoin="round">
+<path d="M70.6 28H93A18 18 0 0 1 93 64H74.3M93 64A18 18 0 0 1 93 100H74.3V44.9" transform="rotate(180 64 64)" stroke="#fff" stroke-width="7.4"/>
+<path d="M70.6 28H84A27 27 0 0 1 111 55V73A27 27 0 0 1 84 100H74.3V44.9" transform="rotate(0 64 64)" stroke="#fff" stroke-width="7.4"/>
+<path d="M50 64H78" stroke="#fff" stroke-width="7.4"/>
+</g>
+</mask>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="62.3" y1="0" x2="65.7" y2="0">
+<stop stop-color="#5b9dff"/>
+<stop offset="1" stop-color="#ffc53d"/>
+</linearGradient>
+</defs>
+<rect width="128" height="128" rx="28" fill="#0f1624"/>
+<g transform="translate(64 64) scale(1.02) translate(-64 -64)">
+<rect width="128" height="128" fill="#1c2740" mask="url(#core)"/>
+<rect width="128" height="128" fill="url(#g)" mask="url(#line)"/>
+</g>
+</svg>
