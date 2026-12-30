@@ -1,8 +1,7 @@
-/* Home page only; support pages and privacy policies use style.css.
-   Dark only, over a fine grid under a cold blue light. No boxes for the work: each app gets
-   a spread, its name huge and hollow behind, the app itself tipped towards the reader and
-   running off the edge, its colour as light on the grid. The terminal apps are shown as a
-   TUI, the way they work. */
+/* The home page and the terminu family page; support pages and privacy policies use style.css.
+   Dark only, over a fine grid under a cold blue light. Every work gets a tile of the same size,
+   without a box: its own screen, or a 2.5D drawing where that says more, its colour as light
+   behind. The terminal apps are shown as a TUI on the family page, the way they work. */
 :root {
   color-scheme: dark;
   --bg: #05060a;
@@ -172,7 +171,6 @@ a {
   font-size: 1.02rem;
 }
 
-
 /* A family page's opening: the words on the left, the family's picture on the right. */
 .family-hero .container {
   display: grid;
@@ -250,69 +248,6 @@ a {
   font-size: 1.05rem;
 }
 
-/* A spread per app. */
-.spread {
-  --brand: 255, 255, 255;
-  position: relative;
-  padding: 72px 0;
-  overflow-x: clip;
-}
-
-/* The app's colour, as light falling on the grid behind its picture. */
-.spread::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  right: -10%;
-  width: 75%;
-  background: radial-gradient(closest-side, rgba(var(--brand), 0.2), transparent);
-  pointer-events: none;
-}
-
-.spread.flip::before {
-  right: auto;
-  left: -10%;
-}
-
-.spread-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: 56px;
-}
-
-.flip .spread-grid {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-}
-
-.flip .spread-text {
-  order: 2;
-}
-
-/* The name, huge and hollow, behind everything. */
-.ghost {
-  position: absolute;
-  z-index: -1;
-  top: -0.3em;
-  left: 0;
-  margin: 0;
-  color: transparent;
-  font: 800 clamp(5rem, 15vw, 13.5rem)/1 var(--display);
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  -webkit-text-stroke: 1px rgba(var(--brand), 0.22);
-  pointer-events: none;
-  user-select: none;
-}
-
-.flip .ghost {
-  left: auto;
-  right: 0;
-}
-
 .overline {
   margin: 0 0 14px;
   color: rgba(var(--brand), 0.9);
@@ -321,229 +256,10 @@ a {
   text-transform: uppercase;
 }
 
-.spread h3 {
-  margin: 0;
-  font: 800 clamp(2.2rem, 4vw, 3.2rem)/1.05 var(--display);
-  letter-spacing: -0.035em;
-}
-
-.spread h3 a {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  color: var(--fg);
-  text-decoration: none;
-}
-
-.spread h3 img {
-  width: 56px;
-  height: 56px;
-  border-radius: 13px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 30px -8px rgba(var(--brand), 0.5);
-}
-
-.spread h3 img.ios {
-  border-radius: 22.37%;
-}
-
 .pitch {
   margin: 22px 0 0;
   font-size: 1.22rem;
   line-height: 1.45;
-}
-
-.spread .zh {
-  margin: 8px 0 0;
-  color: var(--muted);
-}
-
-.spread .zh a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.spread .zh a:hover {
-  text-decoration: underline;
-}
-
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 22px;
-  margin-top: 30px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 11px 26px;
-  border-radius: 999px;
-  background: rgb(var(--brand));
-  color: #05060a;
-  font-weight: 650;
-  text-decoration: none;
-  transition: box-shadow 0.3s, filter 0.2s;
-}
-
-.btn:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 0 30px -4px rgba(var(--brand), 0.8);
-}
-
-/* Learn more: a glass pill in the app's colour, its arrow turning to point the way. */
-.more {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 6px 6px 6px 22px;
-  overflow: hidden;
-  border: 1px solid rgba(var(--brand), 0.35);
-  border-radius: 999px;
-  background: rgba(var(--brand), 0.07);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: var(--fg);
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
-}
-
-/* A sheen that sweeps across on hover. */
-.more::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
-  transform: translateX(-100%);
-  transition: transform 0.7s ease;
-}
-
-.more-icon {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(var(--brand), 0.2);
-  color: rgb(var(--brand));
-  transform: rotate(-45deg);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s, color 0.3s;
-}
-
-.more-icon svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.more:hover {
-  border-color: rgba(var(--brand), 0.85);
-  background: rgba(var(--brand), 0.13);
-  box-shadow: 0 0 34px -8px rgba(var(--brand), 0.75);
-}
-
-.more:hover::after {
-  transform: translateX(100%);
-}
-
-.more:hover .more-icon {
-  background: rgb(var(--brand));
-  color: #05060a;
-  transform: none;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 22px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 0.88rem;
-}
-
-.links a {
-  color: var(--faint);
-  text-decoration: none;
-}
-
-.links a:hover {
-  color: var(--fg);
-  text-decoration: underline;
-}
-
-/* The app itself, tipped towards the reader and running past the column. */
-.spread-visual {
-  display: block;
-  width: calc(100% + 6vw);
-  transform: perspective(1600px) rotateY(-16deg) rotateX(4deg);
-  transform-origin: 0 50%;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.flip .spread-visual {
-  margin-left: -6vw;
-  transform: perspective(1600px) rotateY(16deg) rotateX(4deg);
-  transform-origin: 100% 50%;
-}
-
-.spread-visual:hover {
-  transform: perspective(1600px) rotateY(-6deg) rotateX(2deg);
-}
-
-.flip .spread-visual:hover {
-  transform: perspective(1600px) rotateY(6deg) rotateX(2deg);
-}
-
-.spread-visual.screen video,
-.spread-visual.screen img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  background: #000;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 80px -20px rgba(var(--brand), 0.55);
-}
-
-/* Two phones, the second one a step behind. */
-.spread-visual.phones {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  height: 470px;
-}
-
-.spread-visual.phones img {
-  width: 210px;
-  height: auto;
-  align-self: flex-start;
-  border: 5px solid #0b0b0d;
-  border-radius: 34px;
-  box-shadow: 0 40px 80px -25px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 70px -20px rgba(var(--brand), 0.6);
-}
-
-.spread-visual.phones img:first-child {
-  position: relative;
-  z-index: 1;
-}
-
-.spread-visual.phones img + img {
-  margin: 56px 0 0 -40px;
-}
-
-/* Yi: a page with each line followed by its translation. */
-.spread-visual.page {
-  overflow: hidden;
-  border-radius: 14px;
-  background: #fbf8f1;
-  color: #1d2733;
-  text-decoration: none;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 80px -20px rgba(var(--brand), 0.55);
 }
 
 .page-bar {
@@ -584,108 +300,6 @@ a {
 
 .page-body .tr:last-child {
   margin-bottom: 0;
-}
-
-/* A wide spread: the picture runs under the words, across the page. */
-.wide .spread-grid {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 44px;
-}
-
-.wide .spread-text {
-  max-width: 640px;
-}
-
-/* bytedongle: its own drawing, with no frame around it. Its two halves are read side by side,
-   so it stays flat and inside the page. */
-.spread-visual.scene,
-.flip .spread-visual.scene,
-.spread-visual.scene:hover {
-  display: flex;
-  gap: 2%;
-  width: 100%;
-  margin-left: 0;
-  transform: none;
-}
-
-.spread-visual.scene img {
-  display: block;
-  flex: 1 1 0;
-  min-width: 0;
-  height: auto;
-  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 60px rgba(var(--brand), 0.18));
-}
-
-/* Vorge: two films made with it, the second one a step behind. */
-.spread-visual.films {
-  position: relative;
-}
-
-.films a {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #000;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 80px -20px rgba(var(--brand), 0.55);
-}
-
-.films a:first-child {
-  z-index: 1;
-  width: 72%;
-  margin-top: 22%;
-}
-
-.films a + a {
-  position: absolute;
-  top: 0;
-  right: 5%;
-  width: 56%;
-}
-
-.films img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* A play button on each film. */
-.films a::before,
-.films a::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-}
-
-.films a::before {
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  border-radius: 50%;
-  background: rgba(var(--brand), 0.9);
-  box-shadow: 0 8px 30px -6px rgba(0, 0, 0, 0.7);
-}
-
-.films a::after {
-  margin: -9px 0 0 -5px;
-  border-style: solid;
-  border-width: 9px 0 9px 15px;
-  border-color: transparent transparent transparent #fff;
-}
-
-.spread .made {
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.spread .made + .made {
-  margin-top: 4px;
-}
-
-.spread .made a {
-  color: var(--fg);
 }
 
 /* Terminal apps */
@@ -1266,34 +880,6 @@ kbd {
 }
 
 @media (max-width: 900px) {
-  .spread-grid,
-  .flip .spread-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
-
-  .flip .spread-text {
-    order: 0;
-  }
-
-  .spread-visual,
-  .flip .spread-visual,
-  .spread-visual:hover,
-  .flip .spread-visual:hover {
-    width: 100%;
-    margin-left: 0;
-    transform: perspective(1600px) rotateX(6deg);
-    transform-origin: 50% 100%;
-  }
-
-  .spread::before,
-  .spread.flip::before {
-    left: 0;
-    right: 0;
-    top: 40%;
-    width: auto;
-  }
-
   .out {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
@@ -1328,41 +914,8 @@ kbd {
     padding-top: 88px;
   }
 
-  .spread {
-    padding: 56px 0;
-  }
-
-  .ghost {
-    top: -0.3em;
-    font-size: 22vw;
-  }
-
-  .spread h3 img {
-    width: 48px;
-    height: 48px;
-  }
-
   .pitch {
     font-size: 1.1rem;
-  }
-
-  .spread-visual.phones {
-    height: 360px;
-  }
-
-  .spread-visual.scene {
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .spread-visual.scene img {
-    flex: none;
-    width: 100%;
-  }
-
-  .spread-visual.phones img {
-    width: 160px;
-    border-radius: 26px;
   }
 
   .page-body {
@@ -1408,10 +961,6 @@ kbd {
     animation: none !important;
   }
 
-  .more::after {
-    display: none;
-  }
-
   .term.live .printed .out {
     transition: none;
   }
@@ -1428,10 +977,6 @@ kbd {
   .js .reveal {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-
-  .spread-visual {
     transition: none;
   }
 }
