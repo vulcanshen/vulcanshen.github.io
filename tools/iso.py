@@ -145,7 +145,7 @@ def harness():
     # Paths first, so they run under the blocks.
     for x, y in inputs:
         s.path([(x + 0.9, y + 0.45), (3.2, y + 0.45), (3.2, 2.45)], 0.02, "#9be9a8", 4)
-    s.path([(3.2, 2.45), (4.3, 2.45)], 0.02, "#9be9a8", 4, arrow=True)
+    s.path([(3.2, 2.45), (4.15, 2.45)], 0.02, "#9be9a8", 4, arrow=True)
     tops = [
         # the design: a page of rules
         (("#3a4256", "#2d3445", "#232937"), '<rect x="0.17" y="0.12" width="0.56" height="0.66" rx="0.04" fill="#eceef2"/>'
@@ -158,12 +158,40 @@ def harness():
     for (x, y), (faces, glyph) in zip(inputs, tops):
         s.box(x, y, 0, 0.9, 0.9, 0.5, *faces)
         s.on_top(x, y, 0.5, glyph)
-    # The new app: a terminal with a prompt waiting.
-    x, y, w, d, h = 4.4, 1.6, 1.7, 1.0, 1.5
+    # The new app: a terminal showing a terminu screen (panels with tabs, a picked row, the keys along the bottom).
+    x, y, w, d, h = 4.3, 1.6, 2.16, 0.9, 1.9
     s.box(x, y, 0, w, d, h, "#3f5a47", "#2f4637", "#24372b")
-    s.on_left(x, y + d, h, '<rect x="0.1" y="0.1" width="1.5" height="1.2" rx="0.08" fill="#0d1410"/>'
-              '<path d="M0.3 0.42L0.56 0.66L0.3 0.9M0.66 0.98H1.06" stroke="#9be9a8" stroke-width="0.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    return s.svg("terminu-harness: the design, the Go library and Claude Code flowing into a new terminal app")
+    s.on_left(x, y + d, h, f'<g transform="scale(1.27)">{terminu_screen()}</g>')
+    return s.svg("terminu-harness: the design, the Go library and Claude Code flowing into a new terminu app")
+
+
+def terminu_screen():
+    """A terminu app's screen, in cell units on a 1.7 x 1.5 face: two panels, the left one in focus."""
+    blue, dim, gold = "#8fb0ff", "#4d5a7a", "#f2b753"
+    parts = ['<rect x="0.1" y="0.1" width="1.5" height="1.2" rx="0.06" fill="#11131c"/>']
+    # Panels: the focused one in bright blue, a tab on each border.
+    for px, pw, colour in ((0.17, 0.52, blue), (0.75, 0.78, dim)):
+        parts.append(f'<rect x="{px}" y="0.24" width="{pw}" height="0.86" rx="0.02" fill="none" stroke="{colour}" stroke-width="0.025"/>')
+        parts.append(f'<rect x="{px + 0.04}" y="0.205" width="0.2" height="0.07" rx="0.015" fill="{colour}"/>')
+    # The left panel's list, one row picked.
+    for i in range(6):
+        ry = 0.35 + i * 0.11
+        if i == 2:
+            parts.append(f'<rect x="0.2" y="{ry - 0.035:.3f}" width="0.46" height="0.09" rx="0.01" fill="#cfd8ea"/>')
+            parts.append(f'<rect x="0.24" y="{ry:.3f}" width="0.3" height="0.025" fill="#11131c"/>')
+        else:
+            parts.append(f'<rect x="0.24" y="{ry:.3f}" width="{0.34 - (i % 3) * 0.06:.2f}" height="0.025" fill="#7d869a"/>')
+    # The right panel: what the picked row holds.
+    for i in range(7):
+        ry = 0.35 + i * 0.1
+        parts.append(f'<rect x="0.82" y="{ry:.3f}" width="{0.62 - (i * 37 % 5) * 0.07:.2f}" height="0.025" fill="#5d6577"/>')
+    # The keys along the bottom, in gold: Space menu, ? help, q quit.
+    kx = 0.17
+    for key, word in ((0.1, 0.16), (0.04, 0.13), (0.04, 0.13)):
+        parts.append(f'<rect x="{kx:.2f}" y="1.17" width="{key}" height="0.04" rx="0.01" fill="{gold}"/>')
+        parts.append(f'<rect x="{kx + key + 0.03:.2f}" y="1.17" width="{word}" height="0.04" rx="0.01" fill="#5d6577"/>')
+        kx += key + word + 0.1
+    return "".join(parts)
 
 
 def put(page, label, svg):
