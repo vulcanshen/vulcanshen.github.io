@@ -5,7 +5,7 @@ Run from the site's root after adding a terminal app to terminu/index.html:
     python3 tools/iso.py
 
 It redraws terminu (on the home page and the family page) with every app in terminu/index.html,
-and Vorge on the home page, replacing the <svg class="iso"> already there.
+and Vorge and terminu-harness on the home page, replacing the <svg class="iso"> already there.
 
 The picture: x runs right-down, y left-down, z up; one cell is U px. Faces: top lightest,
 left middle, right darkest. Nothing is depth-sorted: things are drawn back to front.
@@ -135,6 +135,37 @@ def vorge():
     return s.svg("Vorge: a recording, a terminal, narration and subtitles flowing into one film")
 
 
+def harness():
+    """terminu-harness: the design, the Go library and Claude Code flowing into a new terminal app."""
+    s = Scene()
+    s.box(0, 0, -0.3, 7, 5, 0.3, "#1c2331", "#141a25", "#0f141d")
+    s.grid(0, 0, 0, 7, 5, "#2a3446")
+    s.on_left(0, 5, 0, '<text x="0.3" y="0.25" font-size="0.27" font-weight="800" fill="#9be9a8" font-family="var(--mono)">terminu-harness</text>')
+    inputs = [(0.4, 0.4), (0.4, 2.0), (0.4, 3.6)]
+    # Paths first, so they run under the blocks.
+    for x, y in inputs:
+        s.path([(x + 0.9, y + 0.45), (3.2, y + 0.45), (3.2, 2.45)], 0.02, "#9be9a8", 4)
+    s.path([(3.2, 2.45), (4.3, 2.45)], 0.02, "#9be9a8", 4, arrow=True)
+    tops = [
+        # the design: a page of rules
+        (("#3a4256", "#2d3445", "#232937"), '<rect x="0.17" y="0.12" width="0.56" height="0.66" rx="0.04" fill="#eceef2"/>'
+         '<path d="M0.27 0.28H0.63M0.27 0.4H0.63M0.27 0.52H0.55M0.27 0.64H0.5" stroke="#8e98ad" stroke-width="0.04" stroke-linecap="round"/>'),
+        # the library, in Go
+        (("#3a4256", "#2d3445", "#232937"), '<text x="0.45" y="0.6" font-size="0.42" font-weight="800" text-anchor="middle" fill="#00add8" font-family="var(--display)">Go</text>'),
+        # Claude Code: a spark
+        (("#e8987a", "#d97757", "#b85f42"), '<path d="M0.45 0.12L0.52 0.38L0.78 0.45L0.52 0.52L0.45 0.78L0.38 0.52L0.12 0.45L0.38 0.38Z" fill="#fff"/>'),
+    ]
+    for (x, y), (faces, glyph) in zip(inputs, tops):
+        s.box(x, y, 0, 0.9, 0.9, 0.5, *faces)
+        s.on_top(x, y, 0.5, glyph)
+    # The new app: a terminal with a prompt waiting.
+    x, y, w, d, h = 4.4, 1.6, 1.7, 1.0, 1.5
+    s.box(x, y, 0, w, d, h, "#3f5a47", "#2f4637", "#24372b")
+    s.on_left(x, y + d, h, '<rect x="0.1" y="0.1" width="1.5" height="1.2" rx="0.08" fill="#0d1410"/>'
+              '<path d="M0.3 0.42L0.56 0.66L0.3 0.9M0.66 0.98H1.06" stroke="#9be9a8" stroke-width="0.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    return s.svg("terminu-harness: the design, the Go library and Claude Code flowing into a new terminal app")
+
+
 def put(page, label, svg):
     """Replace the <svg class="iso"> whose label starts with `label` in `page`."""
     html = open(page, encoding="utf-8").read()
@@ -145,8 +176,9 @@ def put(page, label, svg):
 
 if __name__ == "__main__":
     family = open("terminu/index.html", encoding="utf-8").read()
-    apps = re.findall(r'<section class="term-app" id="app-([a-z0-9-]+)">', family)
+    apps = re.findall(r'<article class="work[^"]*" id="app-([a-z0-9-]+)"', family)
     put("index.html", "terminu:", terminu(apps))
     put("index.html", "Vorge:", vorge())
+    put("index.html", "terminu-harness:", harness())
     put("terminu/index.html", "terminu:", terminu(apps, "../"))
-    print(f"terminu: {len(apps)} apps; Vorge")
+    print(f"terminu: {len(apps)} apps; Vorge; terminu-harness")

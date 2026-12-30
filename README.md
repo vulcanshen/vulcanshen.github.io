@@ -16,8 +16,8 @@ App Store Connect 的「行銷網址」、「支援網址」與「隱私權政�
 ```
 index.html            首頁：只有深色。最上面是簡短的開場，不放任何 app，新增 app 不用改它；下面是作品區，每個作品一格、一樣大，可以按平台篩選（手機上篩選收在選單按鈕裡）
 home.css              首頁與 terminu 家族頁的樣式
-terminu/              terminu 家族頁：每個終端機 app 一個分頁的 demo，以及自己做一個 terminu app 的流程；og.jpg 是它的分享圖
-tools/iso.py          畫網站上的 2.5D 圖，直接換掉頁面裡的舊圖（首頁的 terminu 與 Vorge、家族頁的 terminu）
+terminu/              terminu 家族頁：上面是自己做一個 terminu app 的流程，下面每個終端機 app 一格；og.jpg 是它的分享圖
+tools/iso.py          畫網站上的 2.5D 圖，直接換掉頁面裡的舊圖（首頁的 terminu、Vorge、terminu-harness，家族頁的 terminu）
 favicon.svg           網站的 icon，首頁頂部列也用它；favicon.ico、apple-touch-icon.png 是從它轉出來的 PNG 版本
 og.jpg                首頁分享到社群時的預覽圖（1200×630），刻意不放任何 app，新增 app 不用改它
 robots.txt            讓搜尋引擎跳過 template/，並指向 sitemap.xml
@@ -53,10 +53,10 @@ media/                首頁上其他作品的圖（作品沒有能直接連的�
 首頁是挑選過的作品入口，不是每個 repo 都放。
 
 - 瀏覽器擴充功能與開發者工具不在這個網站做頁面：名稱連到作品自己的頁面（有的話）或 GitHub repo，中文那句連到中文的頁面或 README。這類作品直接在 main 加，不用開分支，格子的寫法同上。
-- Terminal apps 是 terminu 家族。首頁只放一格 terminu，連到 `terminu/` 家族頁；點 Terminal 篩選時，這一格會換成每個 app 各一格。加一個 terminal app 要改三個地方：
-  1. `terminu/index.html`：在終端機視窗裡照現有的 `<section class="term-app">` 複製一段，一個 app 一個分頁，分頁由 script 自動產生。`.overline` 寫它支援的系統。`.demo` 的圖直接連到該 repo 的 demo GIF（`https://raw.githubusercontent.com/vulcanshen/<repo>/HEAD/docs/….gif`，寫上 GIF 的寬高、`loading="lazy"`），所以 repo 換了 demo，這裡跟著換；只有打開的分頁會下載。
-  2. `index.html`：在 terminu 那格後面照現有的 `<article class="work member">` 複製一格。這種格子平常隱藏，點 Terminal（或它支援、但不是每個 app 都支援的系統）才出現。
-  3. 在網站根目錄跑 `python3 tools/iso.py`，重畫首頁與家族頁上那張 2.5D 圖（app 清單從 `terminu/index.html` 讀）。
+- Terminal apps 是 terminu 家族。首頁只放一格 terminu，連到 `terminu/` 家族頁；點 Terminal 篩選時，這一格會換成每個 app 各一格，點 Claude Code 時會多出 terminu-harness。加一個 terminal app 要改三個地方，兩頁放的是同一種格子：
+  1. `terminu/index.html`：在 Apps 那區照現有的 `<article class="work reveal" id="app-<名稱>">` 複製一格。`.overline` 寫它支援的系統。畫面直接連到該 repo 的 demo GIF（`https://raw.githubusercontent.com/vulcanshen/<repo>/HEAD/docs/….gif`，寫上 GIF 的寬高、`loading="lazy"`），所以 repo 換了 demo，這裡跟著換。
+  2. `index.html`：把同一格貼在 terminu 那格後面，改成 `<article class="work member" data-tags="terminal" hidden …>`，icon 路徑拿掉 `../`。這種格子平常隱藏，點 Terminal（或它支援、但不是每個 app 都支援的系統）才出現。
+  3. 在網站根目錄跑 `python3 tools/iso.py`，重畫首頁與家族頁上那張 2.5D 圖（app 清單從家族頁格子的 `id="app-…"` 讀）。
 - terminal app 的系統篩選：每個 app 都支援的系統標在 terminu 那格（現在是 `macos linux`），只有部分 app 支援的系統標在支援的 app 的格子上（現在是 `windows`）。新加的 app 少了某個系統時，要把那個系統從 terminu 那格拿掉，改標在支援它的每個 app 上。
 - 家族頁上 Build your own 那條流程線上是不是 app 的作品（設計原則、函式庫、plugin），不放 icon。
 - icon 從作品的 repo 複製一份到 `icons/<名稱>.svg`；作品沒有 icon 的話就不放圖。

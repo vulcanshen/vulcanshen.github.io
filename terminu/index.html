@@ -28,8 +28,8 @@
   <div class="container">
     <a class="brand" href="../"><img src="../favicon.svg" width="28" height="28" alt="">Vulcan Shen</a>
     <nav class="topnav">
-      <a class="section-link" href="#apps">Apps</a>
       <a class="section-link" href="#build">Build your own app</a>
+      <a class="section-link" href="#apps">Apps</a>
       <a href="https://github.com/vulcanshen">GitHub</a>
     </nav>
   </div>
@@ -50,222 +50,14 @@
     </div>
   </section>
 
-  <section class="section" id="apps">
+  <section class="section" id="build">
     <div class="container">
       <div class="section-head reveal">
         <span class="num">01</span>
-        <h2>Apps</h2>
-        <p lang="zh-Hant">終端機 app</p>
+        <h2>Build your own app</h2>
+        <p lang="zh-Hant">自己做一個 terminu app</p>
       </div>
-
-      <!-- A terminal with a tab per app: click a tab, the app's name is typed and its demo runs
-           (the GIF in the app's own repo, so it stays current; a lazy image, so only the open tab's
-           demo loads). The tabs are built by the script; without it every app is shown in turn. -->
-      <div class="term reveal" data-term>
-        <div class="term-top">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        </div>
-        <div class="term-screen">
-          <section class="term-app" id="app-boxu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">boxu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/boxu/HEAD/docs/demo.gif" width="1200" height="720" loading="lazy"
-                     alt="boxu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/boxu.svg" alt="">
-                <p class="overline">macOS · Linux</p>
-                <h3>boxu</h3>
-                <p>Every container runtime in one terminal screen: the containers, images, networks and volumes of Apple container, Docker, Podman, containerd and CRI-O in the same lists, and their logs side by side.</p>
-                <p class="zh" lang="zh-Hant">每一種 container runtime，都在同一個終端機畫面裡：Apple container、Docker、Podman、containerd、CRI-O 的 container、image、network、volume 列在同一份清單，log 也能並排看。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/boxu">github.com/vulcanshen/boxu</a><a href="https://github.com/vulcanshen/boxu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-gittu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">gittu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/gittu/HEAD/docs/demo.gif" width="1300" height="800" loading="lazy"
-                     alt="gittu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/gittu.svg" alt="">
-                <p class="overline">macOS · Linux · Windows</p>
-                <h3>gittu</h3>
-                <p>A git client for the terminal: the branches beside the history graph, everything you can do in the <kbd>Space</kbd> menu.</p>
-                <p class="zh" lang="zh-Hant">終端機的 git 工具：左邊是分支，右邊是分支圖，能做的事都在 <kbd>Space</kbd> 選單裡。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/gittu">github.com/vulcanshen/gittu</a><a href="https://github.com/vulcanshen/gittu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-tetru">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">tetru</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/tetru/HEAD/docs/demo.gif" width="1000" height="760" loading="lazy"
-                     alt="tetru running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/tetru.svg" alt="">
-                <p class="overline">macOS · Linux · Windows</p>
-                <h3>tetru</h3>
-                <p>A falling-block game for the terminal: move and turn the pieces as they fall, fill a row to clear it, and set the keys to suit your hands.</p>
-                <p class="zh" lang="zh-Hant">在終端機裡玩的落塊消行遊戲：趁方塊落下時移動、旋轉，排滿一整行就消掉，按鍵也能照自己的習慣改。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/tetru">github.com/vulcanshen/tetru</a><a href="https://github.com/vulcanshen/tetru/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-catu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">catu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/catu/HEAD/docs/demo.gif" width="1200" height="760" loading="lazy"
-                     alt="catu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/catu.svg" alt="">
-                <p class="overline">macOS · Linux</p>
-                <h3>catu</h3>
-                <p>A file viewer for the terminal: Markdown drawn as a document, mermaid as diagrams, any other file in colour.</p>
-                <p class="zh" lang="zh-Hant">終端機裡看檔案的工具：Markdown 畫成文件、mermaid 畫成圖，其他檔案照它的顏色。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/catu">github.com/vulcanshen/catu</a><a href="https://github.com/vulcanshen/catu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-ccdrawu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">ccdrawu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/ccdrawu/HEAD/docs/demo.gif" width="1500" height="860" loading="lazy"
-                     alt="ccdrawu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/ccdrawu.svg" alt="">
-                <p class="overline">macOS · Linux · Windows</p>
-                <h3>ccdrawu</h3>
-                <p>A sidebar and status line for Claude Code: usage limits, context, cost, git and session stats beside the transcript or under the prompt.</p>
-                <p class="zh" lang="zh-Hant">Claude Code 的側邊欄與狀態列：用量上限、context、花費、git 與 session 統計，放在對話旁邊或輸入框下方。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/ccdrawu">github.com/vulcanshen/ccdrawu</a><a href="https://github.com/vulcanshen/ccdrawu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-locku">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">locku</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/locku/HEAD/docs/demo.gif" width="1200" height="720" loading="lazy"
-                     alt="locku running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/locku.svg" alt="">
-                <p class="overline">macOS · Linux</p>
-                <h3>locku</h3>
-                <p>A screensaver with a PIN lock, for the terminal, wired into tmux and screen.</p>
-                <p class="zh" lang="zh-Hant">終端機的螢幕保護程式加 PIN 鎖，接得上 tmux 與 screen。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/locku">github.com/vulcanshen/locku</a><a href="https://github.com/vulcanshen/locku/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-webu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">webu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/webu/HEAD/docs/demo.gif" width="1200" height="720" loading="lazy"
-                     alt="webu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/webu.svg" alt="">
-                <p class="overline">macOS · Linux</p>
-                <h3>webu</h3>
-                <p>A terminal browser that reads a web page as a document.</p>
-                <p class="zh" lang="zh-Hant">把網頁當一份文件來讀的終端機瀏覽器。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/webu">github.com/vulcanshen/webu</a><a href="https://github.com/vulcanshen/webu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-sshu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">sshu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/sshu/HEAD/docs/demo-grid.gif" width="1200" height="720" loading="lazy"
-                     alt="sshu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/sshu.svg" alt="">
-                <p class="overline">macOS · Linux</p>
-                <h3>sshu</h3>
-                <p>A terminal front end for ssh and sftp: hosts, many live sessions on one screen, and two-sided file transfer.</p>
-                <p class="zh" lang="zh-Hant">ssh 與 sftp 的終端機前端：host 收在一處、多個 shell 並排、兩台機器之間直接搬檔案。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/sshu">github.com/vulcanshen/sshu</a><a href="https://github.com/vulcanshen/sshu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-filu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">filu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/filu/HEAD/docs/demo-basics.gif" width="1200" height="720" loading="lazy"
-                     alt="filu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/filu.svg" alt="">
-                <p class="overline">macOS · Linux</p>
-                <h3>filu</h3>
-                <p>A terminal file manager you don't have to learn: mark, copy and move across tabs, find by name or content, preview as you go.</p>
-                <p class="zh" lang="zh-Hant">不用學的終端機檔案管理器：收集檔案再放到別處、依檔名或內容找東西、邊走邊預覽。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/filu">github.com/vulcanshen/filu</a><a href="https://github.com/vulcanshen/filu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-kbu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">kbu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/kbu/HEAD/docs/demo-basics.gif" width="1200" height="720" loading="lazy"
-                     alt="kbu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/kbu.svg" alt="">
-                <p class="overline">macOS · Linux · Windows</p>
-                <h3>kbu</h3>
-                <p>A single-pane Kubernetes workspace: relatives navigation, YAML compare, and a persistent shell built in.</p>
-                <p class="zh" lang="zh-Hant">終端機裡的一頁式 Kubernetes 工作區：跟著關聯走、比對 YAML，還內建一個不會斷的 shell。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/kbu">github.com/vulcanshen/kbu</a><a href="https://github.com/vulcanshen/kbu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-          <section class="term-app" id="app-hostu">
-            <p class="prompt"><span class="cwd">~</span> <span class="sigil">$</span> <span class="cmd">hostu</span></p>
-            <div class="out">
-              <div class="demo">
-                <img src="https://raw.githubusercontent.com/vulcanshen/hostu/HEAD/docs/demo.gif" width="1200" height="640" loading="lazy"
-                     alt="hostu running in a terminal">
-              </div>
-              <div class="about">
-                <img src="../icons/hostu.svg" alt="">
-                <p class="overline">macOS · Linux · Windows</p>
-                <h3>hostu</h3>
-                <p>Switch the hosts file between profiles, in the terminal: the office, home, a client's site, one key each.</p>
-                <p class="zh" lang="zh-Hant">在終端機裡用 profile 切換 hosts 檔：公司、家裡、客戶現場，按一個鍵就換過去。</p>
-                <p class="refs"><a href="https://github.com/vulcanshen/hostu">github.com/vulcanshen/hostu</a><a href="https://github.com/vulcanshen/hostu/blob/main/README-zh_TW.md" lang="zh-Hant">README-zh_TW.md</a></p>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section" id="build">
-    <div class="container">
       <div class="build reveal">
-        <div class="build-head">
-          <h3>Build your own terminu app</h3>
-          <p lang="zh-Hant">自己做一個 terminu app</p>
-        </div>
         <!-- An orbit: the design, the library and the plugin, then building with Claude Code,
              hitting a problem and opening an issue, round and round, until the app is ready and
              leaves by the branch below. A comet runs the ring and lights each stop as it passes.
@@ -374,6 +166,95 @@
       </div>
     </div>
   </section>
+
+  <section class="section" id="apps">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="num">02</span>
+        <h2>Apps</h2>
+        <p lang="zh-Hant">終端機 app</p>
+      </div>
+      <div class="works-grid">
+      <article class="work reveal" id="app-boxu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/boxu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/boxu/HEAD/docs/demo.gif" width="1200" height="720" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux</p>
+        <h3><a href="https://github.com/vulcanshen/boxu"><img src="../icons/boxu.svg" width="36" height="36" alt="">boxu</a></h3>
+        <p class="pitch">Every container runtime in one terminal screen: the containers, images, networks and volumes of Apple container, Docker, Podman, containerd and CRI-O in the same lists, and their logs side by side.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/boxu/blob/main/README-zh_TW.md">每一種 container runtime，都在同一個終端機畫面裡：Apple container、Docker、Podman、containerd、CRI-O 的 container、image、network、volume 列在同一份清單，log 也能並排看。</a></p>
+      </article>
+      <article class="work reveal" id="app-gittu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/gittu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/gittu/HEAD/docs/demo.gif" width="1300" height="800" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux · Windows</p>
+        <h3><a href="https://github.com/vulcanshen/gittu"><img src="../icons/gittu.svg" width="36" height="36" alt="">gittu</a></h3>
+        <p class="pitch">A git client for the terminal: the branches beside the history graph, everything you can do in the <kbd>Space</kbd> menu.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/gittu/blob/main/README-zh_TW.md">終端機的 git 工具：左邊是分支，右邊是分支圖，能做的事都在 <kbd>Space</kbd> 選單裡。</a></p>
+      </article>
+      <article class="work reveal" id="app-tetru" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/tetru" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/tetru/HEAD/docs/demo.gif" width="1000" height="760" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux · Windows</p>
+        <h3><a href="https://github.com/vulcanshen/tetru"><img src="../icons/tetru.svg" width="36" height="36" alt="">tetru</a></h3>
+        <p class="pitch">A falling-block game for the terminal: move and turn the pieces as they fall, fill a row to clear it, and set the keys to suit your hands.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/tetru/blob/main/README-zh_TW.md">在終端機裡玩的落塊消行遊戲：趁方塊落下時移動、旋轉，排滿一整行就消掉，按鍵也能照自己的習慣改。</a></p>
+      </article>
+      <article class="work reveal" id="app-catu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/catu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/catu/HEAD/docs/demo.gif" width="1200" height="760" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux</p>
+        <h3><a href="https://github.com/vulcanshen/catu"><img src="../icons/catu.svg" width="36" height="36" alt="">catu</a></h3>
+        <p class="pitch">A file viewer for the terminal: Markdown drawn as a document, mermaid as diagrams, any other file in colour.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/catu/blob/main/README-zh_TW.md">終端機裡看檔案的工具：Markdown 畫成文件、mermaid 畫成圖，其他檔案照它的顏色。</a></p>
+      </article>
+      <article class="work reveal" id="app-ccdrawu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/ccdrawu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/ccdrawu/HEAD/docs/demo.gif" width="1500" height="860" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux · Windows</p>
+        <h3><a href="https://github.com/vulcanshen/ccdrawu"><img src="../icons/ccdrawu.svg" width="36" height="36" alt="">ccdrawu</a></h3>
+        <p class="pitch">A sidebar and status line for Claude Code: usage limits, context, cost, git and session stats beside the transcript or under the prompt.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/ccdrawu/blob/main/README-zh_TW.md">Claude Code 的側邊欄與狀態列：用量上限、context、花費、git 與 session 統計，放在對話旁邊或輸入框下方。</a></p>
+      </article>
+      <article class="work reveal" id="app-locku" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/locku" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/locku/HEAD/docs/demo.gif" width="1200" height="720" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux</p>
+        <h3><a href="https://github.com/vulcanshen/locku"><img src="../icons/locku.svg" width="36" height="36" alt="">locku</a></h3>
+        <p class="pitch">A screensaver with a PIN lock, for the terminal, wired into tmux and screen.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/locku/blob/main/README-zh_TW.md">終端機的螢幕保護程式加 PIN 鎖，接得上 tmux 與 screen。</a></p>
+      </article>
+      <article class="work reveal" id="app-webu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/webu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/webu/HEAD/docs/demo.gif" width="1200" height="720" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux</p>
+        <h3><a href="https://github.com/vulcanshen/webu"><img src="../icons/webu.svg" width="36" height="36" alt="">webu</a></h3>
+        <p class="pitch">A terminal browser that reads a web page as a document.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/webu/blob/main/README-zh_TW.md">把網頁當一份文件來讀的終端機瀏覽器。</a></p>
+      </article>
+      <article class="work reveal" id="app-sshu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/sshu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/sshu/HEAD/docs/demo-grid.gif" width="1200" height="720" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux</p>
+        <h3><a href="https://github.com/vulcanshen/sshu"><img src="../icons/sshu.svg" width="36" height="36" alt="">sshu</a></h3>
+        <p class="pitch">A terminal front end for ssh and sftp: hosts, many live sessions on one screen, and two-sided file transfer.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/sshu/blob/main/README-zh_TW.md">ssh 與 sftp 的終端機前端：host 收在一處、多個 shell 並排、兩台機器之間直接搬檔案。</a></p>
+      </article>
+      <article class="work reveal" id="app-filu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/filu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/filu/HEAD/docs/demo-basics.gif" width="1200" height="720" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux</p>
+        <h3><a href="https://github.com/vulcanshen/filu"><img src="../icons/filu.svg" width="36" height="36" alt="">filu</a></h3>
+        <p class="pitch">A terminal file manager you don't have to learn: mark, copy and move across tabs, find by name or content, preview as you go.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/filu/blob/main/README-zh_TW.md">不用學的終端機檔案管理器：收集檔案再放到別處、依檔名或內容找東西、邊走邊預覽。</a></p>
+      </article>
+      <article class="work reveal" id="app-kbu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/kbu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/kbu/HEAD/docs/demo-basics.gif" width="1200" height="720" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux · Windows</p>
+        <h3><a href="https://github.com/vulcanshen/kbu"><img src="../icons/kbu.svg" width="36" height="36" alt="">kbu</a></h3>
+        <p class="pitch">A single-pane Kubernetes workspace: relatives navigation, YAML compare, and a persistent shell built in.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/kbu/blob/main/README-zh_TW.md">終端機裡的一頁式 Kubernetes 工作區：跟著關聯走、比對 YAML，還內建一個不會斷的 shell。</a></p>
+      </article>
+      <article class="work reveal" id="app-hostu" style="--brand: 155, 233, 168">
+        <a class="work-visual screen" href="https://github.com/vulcanshen/hostu" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/vulcanshen/hostu/HEAD/docs/demo.gif" width="1200" height="640" alt="" loading="lazy"></a>
+        <p class="overline">macOS · Linux · Windows</p>
+        <h3><a href="https://github.com/vulcanshen/hostu"><img src="../icons/hostu.svg" width="36" height="36" alt="">hostu</a></h3>
+        <p class="pitch">Switch the hosts file between profiles, in the terminal: the office, home, a client's site, one key each.</p>
+        <p class="zh" lang="zh-Hant"><a href="https://github.com/vulcanshen/hostu/blob/main/README-zh_TW.md">在終端機裡用 profile 切換 hosts 檔：公司、家裡、客戶現場，按一個鍵就換過去。</a></p>
+      </article>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -383,79 +264,11 @@
   </div>
 </footer>
 <script>
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-
-  // The app videos play only while on screen, and not at all with Reduce Motion on.
-  const seen = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting && !still.matches) target.play().catch(() => {});
-    else target.pause();
-  }), { threshold: 0.25 });
-  document.querySelectorAll("video[data-play]").forEach(v => seen.observe(v));
-
   // Sections rise into place the first time they come on screen.
   const reveal = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
     if (isIntersecting) { target.classList.add("in"); reveal.unobserve(target); }
   }), { threshold: 0.08 });
   document.querySelectorAll(".reveal").forEach(el => reveal.observe(el));
-
-  // The terminal apps: a tab per app; picking one types the app's name and runs its demo.
-  document.querySelectorAll("[data-term]").forEach(term => {
-    const panels = [...term.querySelectorAll(".term-app")];
-    const bar = document.createElement("div");
-    bar.className = "term-tabs";
-    bar.setAttribute("role", "tablist");
-    bar.setAttribute("aria-label", "Terminal apps");
-    let timer = 0;
-    const tabs = panels.map(panel => {
-      const name = panel.querySelector("h3").textContent;
-      const tab = document.createElement("button");
-      tab.type = "button";
-      tab.id = `tab-${name}`;
-      tab.textContent = name;
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-controls", panel.id);
-      panel.setAttribute("role", "tabpanel");
-      panel.setAttribute("aria-labelledby", tab.id);
-      panel.querySelector(".prompt").setAttribute("aria-hidden", "true");
-      tab.addEventListener("click", () => pick(tabs.indexOf(tab)));
-      bar.append(tab);
-      return tab;
-    });
-    const pick = (i, focus) => {
-      tabs.forEach((t, j) => {
-        t.setAttribute("aria-selected", String(i === j));
-        t.tabIndex = i === j ? 0 : -1;
-        panels[j].hidden = i !== j;
-      });
-      if (focus) tabs[i].focus();
-      // Keep the picked tab in view along the bar, without scrolling the page.
-      const t = tabs[i];
-      if (t.offsetLeft < bar.scrollLeft || t.offsetLeft + t.offsetWidth > bar.scrollLeft + bar.clientWidth)
-        bar.scrollLeft = t.offsetLeft - 12;
-      const panel = panels[i], cmd = panel.querySelector(".cmd"), text = cmd.dataset.text || cmd.textContent;
-      cmd.dataset.text = text;
-      clearInterval(timer);
-      if (still.matches) { cmd.textContent = text; panel.classList.add("printed"); return; }
-      panel.classList.remove("printed");
-      cmd.textContent = "";
-      let n = 0;
-      timer = setInterval(() => {
-        cmd.textContent = text.slice(0, ++n);
-        if (n >= text.length) { clearInterval(timer); panel.classList.add("printed"); }
-      }, 60);
-    };
-    // Arrow keys move between tabs, as in any tab list; Tab moves on to the README's links.
-    bar.addEventListener("keydown", e => {
-      const at = tabs.indexOf(document.activeElement);
-      const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      pick((to + tabs.length) % tabs.length, true);
-    });
-    term.querySelector(".term-top").append(bar);
-    term.classList.add("live");
-    pick(0);
-  });
 </script>
 </body>
 </html>
