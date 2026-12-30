@@ -56,7 +56,7 @@ a {
   padding: 0 24px;
 }
 
-/* Backdrop: the light, the grid, and a scan line drifting down. */
+/* Backdrop: the light and the grid. */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -80,21 +80,6 @@ a {
   background-position: center top;
   -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 25%, transparent 85%);
   mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 25%, transparent 85%);
-}
-
-.backdrop::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -240px;
-  height: 220px;
-  background: linear-gradient(to bottom, transparent, rgba(122, 168, 255, 0.07) 70%, rgba(122, 168, 255, 0.16) 99%, transparent);
-  animation: scan 11s linear infinite;
-}
-
-@keyframes scan {
-  to { transform: translateY(calc(100vh + 480px)); }
 }
 
 /* Top bar */
@@ -953,7 +938,6 @@ kbd {
     scroll-behavior: auto;
   }
 
-  .backdrop::after,
   .orbit-svg .comet,
   .orbit-svg .stop-dot,
   .orbit-svg .branch,
