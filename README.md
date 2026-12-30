@@ -14,7 +14,7 @@ App Store Connect 的「行銷網址」、「支援網址」與「隱私權政�
 ## 結構
 
 ```
-index.html            首頁：只有深色。Apple apps、Desktop apps（跨平台的桌面 app）、瀏覽器擴充功能各作品一段跨版的展示；Terminal apps 是一個有分頁的終端機視窗；最上面的 hero 是線框火山，不放任何 app，新增 app 不用改它
+index.html            首頁：只有深色。Apple apps、Desktop apps（跨平台的桌面 app）、瀏覽器擴充功能、開發者工具各作品一段跨版的展示；Terminal apps 是一個有分頁的終端機視窗；最上面的 hero 是線框火山，不放任何 app，新增 app 不用改它
 home.css              首頁的樣式
 favicon.svg           網站的 icon，首頁頂部列也用它；favicon.ico、apple-touch-icon.png 是從它轉出來的 PNG 版本
 og.jpg                首頁分享到社群時的預覽圖（1200×630），刻意不放任何 app，新增 app 不用改它
@@ -24,6 +24,7 @@ google21eac3e99c4491e5.html  Google Search Console 的網站驗證檔，內容�
 style.css             支援頁、隱私權政策共用的樣式
 template/             支援頁與隱私權政策的範本，新 app 從這裡複製
 icons/                首頁上其他作品的 icon（<名稱>.svg）
+media/                首頁上其他作品的圖（作品沒有能直接連的圖檔時，複製一份放這裡）
 <app>/index.html      推廣頁（各 app 自己設計，樣式也放在 <app>/ 裡）
 <app>/support/        支援頁：英文在 index.html，其他語言在 <語言碼>/index.html（例如 zh-Hant/、ja/）
 <app>/privacy/        隱私權政策：分法同支援頁
@@ -49,12 +50,12 @@ icons/                首頁上其他作品的 icon（<名稱>.svg）
 
 首頁是挑選過的作品入口，不是每個 repo 都放。
 
-- 瀏覽器擴充功能與 Terminal apps 不在這個網站做頁面：名稱連到作品自己的頁面（有的話）或 GitHub repo，中文簡介連到中文的頁面或 README。這類作品直接在 main 加，不用開分支。
-- 瀏覽器擴充功能跟 Apple apps 一樣用一段 `spread`。
+- 瀏覽器擴充功能、開發者工具與 Terminal apps 不在這個網站做頁面：名稱連到作品自己的頁面（有的話）或 GitHub repo，中文簡介連到中文的頁面或 README。這類作品直接在 main 加，不用開分支。
+- 瀏覽器擴充功能與開發者工具跟 Apple apps 一樣用一段 `spread`。
 - Terminal apps 在終端機視窗裡一個 app 一個分頁：照現有的 `<section class="term-app">` 複製一段，分頁由 script 自動產生。`.demo` 的圖直接連到該 repo 的 demo GIF（`https://raw.githubusercontent.com/vulcanshen/<repo>/HEAD/docs/….gif`，寫上 GIF 的寬高、`loading="lazy"`），所以 repo 換了 demo，首頁跟著換；只有打開的分頁會下載。
 - Build your own 那條流程線上是不是 app 的作品（設計原則、函式庫、plugin），不放 icon。
 - icon 從作品的 repo 複製一份到 `icons/<名稱>.svg`；作品沒有 icon 的話就不放圖。
-- 開了 GitHub Pages 的 repo 會佔用 `/<repo 名稱>/`（目前有 `yi-translate`），這個網站的資料夾不要跟它們同名；首頁連到這類頁面時寫完整網址，本機預覽才連得到。
+- 開了 GitHub Pages 的 repo 會佔用 `/<repo 名稱>/`（目前有 `yi-translate`、`bytedongle`、`traice`），這個網站的資料夾不要跟它們同名；首頁連到這類頁面時寫完整網址，本機預覽才連得到。
 
 ## 支援頁與隱私權政策的規則
 
