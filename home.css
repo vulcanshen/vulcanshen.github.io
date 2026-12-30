@@ -919,6 +919,27 @@ kbd {
   color: var(--fg);
 }
 
+/* What was made with a work, under its words, each one going to where it plays. */
+.work .made {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.work .made + .made {
+  margin-top: 2px;
+}
+
+.work .made a {
+  color: rgba(var(--brand), 1);
+  text-decoration: none;
+}
+
+.work .made a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 1000px) {
   .works-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
