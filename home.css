@@ -910,6 +910,13 @@ kbd {
   line-height: 1.6;
 }
 
+/* No last line left with a word or two (a lone 「片。」); browsers without it wrap as before. */
+.work .pitch,
+.work .zh,
+.work .made {
+  text-wrap: pretty;
+}
+
 .work .zh a {
   color: inherit;
   text-decoration: none;
