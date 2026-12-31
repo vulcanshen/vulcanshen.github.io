@@ -60,7 +60,7 @@ media/                首頁上其他作品的圖（作品沒有能直接連的�
 - terminal app 的系統篩選：每個 app 都支援的系統標在 terminu 那格（現在是 `macos linux`），只有部分 app 支援的系統標在支援的 app 的格子上（現在是 `windows`）。新加的 app 少了某個系統時，要把那個系統從 terminu 那格拿掉，改標在支援它的每個 app 上。
 - 家族頁上 Build your own 那條流程線上是不是 app 的作品（設計原則、函式庫、plugin），不放 icon。
 - icon 從作品的 repo 複製一份到 `icons/<名稱>.svg`；作品沒有 icon 的話就不放圖。
-- 開了 GitHub Pages 的 repo 會佔用 `/<repo 名稱>/`（目前有 `yi-translate`、`bytedongle`、`traice`），這個網站的資料夾不要跟它們同名；反過來，這個網站用了 `terminu/`，terminu 的 repo 不要開 GitHub Pages；首頁連到這類頁面時寫完整網址，本機預覽才連得到。
+- 開了 GitHub Pages 的 repo 會佔用 `/<repo 名稱>/`（目前有 `yi-translate`、`traice`），這個網站的資料夾不要跟它們同名；反過來，這個網站用了 `terminu/`，terminu 的 repo 不要開 GitHub Pages；首頁連到這類頁面時寫完整網址，本機預覽才連得到。
 
 ## 支援頁與隱私權政策的規則
 
